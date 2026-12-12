@@ -18,7 +18,7 @@ class Config:
     ADZUNA_APP_KEY: str = os.getenv("ADZUNA_APP_KEY", "")
 
     # Model configuration
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
     # LangSmith (optional)
     LANGSMITH_API_KEY: str | None = os.getenv("LANGSMITH_API_KEY")
