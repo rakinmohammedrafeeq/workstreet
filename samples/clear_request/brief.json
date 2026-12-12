@@ -1,47 +1,442 @@
 {
-  "summary": "This is a placeholder MarketBrief. Generate real samples by running 'python scripts/generate_samples.py' with valid API credentials (GOOGLE_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY).",
+  "summary": "Analysis of 161 job postings for Data Analyst. High demand (161 postings) with diverse skill requirements (113 skills). Medium confidence: 161 postings analyzed.",
   "demand_insight": {
-    "finding": "Placeholder demand insight",
-    "confidence": "Low",
-    "supporting_count": 0,
-    "evidence_ids": [],
-    "limitations": "No real data generated"
+    "finding": "Found 161 active job postings from 116 employers",
+    "confidence": "Medium",
+    "supporting_count": 161,
+    "evidence_ids": [
+      "5969568911",
+      "5983734064",
+      "5989783492",
+      "5987239980",
+      "5972370915",
+      "5982300432",
+      "5963066900",
+      "5964774530",
+      "6000805227",
+      "5972408749",
+      "5979238099",
+      "5995666089",
+      "6000804540",
+      "5996767200",
+      "5987233012",
+      "5988869393",
+      "5996252513",
+      "5997996462",
+      "5991319463",
+      "5986177203",
+      "5970531286",
+      "5994548741",
+      "5973111570",
+      "5990723811",
+      "5987462482",
+      "5964494066",
+      "5983333533",
+      "6000805333",
+      "5975254354",
+      "5963084588",
+      "5964782207",
+      "5963463980",
+      "5988869388",
+      "5993508417",
+      "5967974292",
+      "5996926719",
+      "5993596793",
+      "5972595057",
+      "5970562569",
+      "5987835937",
+      "5986479610",
+      "5989786317",
+      "5993356835",
+      "5996255177",
+      "5988271203",
+      "5984919007",
+      "5985833675",
+      "5965395340",
+      "5978647204",
+      "5999935045",
+      "5963067083",
+      "5989549926",
+      "5963441683",
+      "5983333856",
+      "5962706386",
+      "5983007290",
+      "5988259882",
+      "5965393270",
+      "5981754868",
+      "5996268818",
+      "5975269196",
+      "5990727962",
+      "5993478475",
+      "5993626762",
+      "5982438452",
+      "5989225523",
+      "5964779501",
+      "5980304098",
+      "5987452653",
+      "5984617862",
+      "5987436947",
+      "5997996266",
+      "5963066805",
+      "5973692224",
+      "5994949130",
+      "5989213908",
+      "5970550456",
+      "5986482253",
+      "5992087968",
+      "5966625143",
+      "5980457177",
+      "5986470874",
+      "5979852918",
+      "5986069907",
+      "5987462770",
+      "5997830258",
+      "5975006996",
+      "5988869493",
+      "5979215123",
+      "5994826359",
+      "5967713182",
+      "5989213693",
+      "5978008481",
+      "5964755241",
+      "5984617191",
+      "5994272064",
+      "5962706753",
+      "5987836007",
+      "5980687424",
+      "5991334710",
+      "5963431379",
+      "5975738327",
+      "5979882903",
+      "5964775210",
+      "5986177212",
+      "5989023518",
+      "5970554877",
+      "5970555872",
+      "5994468374",
+      "5981950562",
+      "5987458676",
+      "5967512086",
+      "5996923574",
+      "5969743416",
+      "5982300383",
+      "5986474703",
+      "5996264999",
+      "5994798242",
+      "5987459055",
+      "5986480212",
+      "5998145301",
+      "5987282342",
+      "5970536914",
+      "5974335302",
+      "5992564865",
+      "5980918311",
+      "5989790458",
+      "5991324644",
+      "5987461327",
+      "5984914475",
+      "5989225268",
+      "5990446844",
+      "5989799311",
+      "5996003142",
+      "5998102858",
+      "5988271908",
+      "5989225278",
+      "5967512032",
+      "5966094217",
+      "5990446828",
+      "5964769841",
+      "5966103129",
+      "5992075787",
+      "5975265265",
+      "5979867013",
+      "5982330424",
+      "5980462264",
+      "5964194640",
+      "5977346772",
+      "5986408483",
+      "5969969080",
+      "5988300420",
+      "5974797440",
+      "5967962601",
+      "5986335904",
+      "5986335937",
+      "6000804322",
+      "5988869395",
+      "5974351528",
+      "5994267912",
+      "5998109381"
+    ],
+    "limitations": null
   },
   "compensation_insight": {
-    "finding": "Placeholder compensation insight",
+    "finding": "Median salary: INR 1,100,000 (range: 625,000 - 1,562,500)",
     "confidence": "Low",
-    "supporting_count": 0,
-    "evidence_ids": [],
-    "limitations": "No real data generated"
+    "supporting_count": 8,
+    "evidence_ids": [
+      "5987233012",
+      "5997996462",
+      "5964494066",
+      "5963084588",
+      "5967974292",
+      "5993596793",
+      "5997996266",
+      "5967962601"
+    ],
+    "limitations": "Only 5% of postings disclosed salary"
   },
   "skills_insight": {
-    "finding": "Placeholder skills insight",
-    "confidence": "Low",
-    "supporting_count": 0,
-    "evidence_ids": [],
-    "limitations": "No real data generated"
+    "finding": "Most requested skills: AI, Reporting, SQL, Data Analytics, Data Science",
+    "confidence": "Medium",
+    "supporting_count": 161,
+    "evidence_ids": [
+      "5963084588",
+      "5964494066",
+      "5965395340",
+      "5966625143",
+      "5969969080",
+      "5972408749",
+      "5974351528",
+      "5974797440",
+      "5975254354",
+      "5975738327",
+      "5978647204",
+      "5979867013",
+      "5979882903",
+      "5980462264",
+      "5982300432",
+      "5982330424",
+      "5983333856",
+      "5983734064",
+      "5984919007",
+      "5985833675",
+      "5986177203",
+      "5986470874",
+      "5987436947",
+      "5987458676",
+      "5987835937",
+      "5988869388",
+      "5988869393",
+      "5989225523",
+      "5989786317",
+      "5991334710",
+      "5993356835",
+      "5993596793",
+      "5994826359",
+      "5994949130",
+      "5996252513",
+      "5996255177",
+      "5996767200",
+      "5996926719",
+      "6000805227"
+    ],
+    "limitations": "Based on LLM extraction from job descriptions"
   },
   "recommendations": {
     "suggested_title": "Data Analyst",
-    "salary_band": null,
-    "top_skills": []
+    "salary_band": "INR 625,000 - 1,562,500",
+    "top_skills": [
+      "AI",
+      "Reporting",
+      "SQL",
+      "Data Analytics",
+      "Data Science",
+      "Analytics",
+      "Business Intelligence"
+    ]
   },
-  "hiring_outlook": "Competitive",
-  "outlook_reason": "Placeholder outlook",
+  "hiring_outlook": "Hard to fill",
+  "outlook_reason": "High demand (161 postings) with diverse skill requirements (113 skills)",
   "metadata": {
     "original_request": "Data Analyst, Bangalore",
     "clarification_qa": {},
-    "search_rounds": 0,
-    "raw_posting_count": 0,
-    "duplicate_count": 0,
-    "relevant_posting_count": 0,
-    "analyzed_posting_count": 0,
-    "salary_coverage_percent": null,
-    "assumptions": [],
-    "warnings": ["This is placeholder data. Generate real samples with API credentials."],
+    "search_rounds": 1,
+    "raw_posting_count": 167,
+    "duplicate_count": 6,
+    "relevant_posting_count": 161,
+    "analyzed_posting_count": 161,
+    "salary_coverage_percent": 5.0,
+    "assumptions": [
+      "Assuming the candidate is looking for full-time roles.",
+      "Assuming the candidate is open to both entry-level and experienced roles since seniority was not specified.",
+      "Assuming the search should focus on the tech and corporate hub of Bangalore."
+    ],
+    "warnings": [],
     "api_errors": [],
-    "collection_timestamp": "2024-12-12T10:30:00Z"
+    "collection_timestamp": "2026-12-12T11:08:00.003007"
   },
-  "top_employers": [],
-  "top_skills": []
+  "top_employers": [
+    [
+      "Finastra Technology",
+      4
+    ],
+    [
+      "ABB",
+      4
+    ],
+    [
+      "Goldman Sachs",
+      4
+    ],
+    [
+      "Eurofins GSC IT DC",
+      3
+    ],
+    [
+      "Smiths Detection",
+      3
+    ],
+    [
+      "Weekday AI",
+      3
+    ],
+    [
+      "JPMorganChase",
+      3
+    ],
+    [
+      "Kroger Capability Center",
+      3
+    ],
+    [
+      "Amazon",
+      3
+    ],
+    [
+      "J&J Family of Companies",
+      3
+    ]
+  ],
+  "top_skills": [
+    {
+      "skill": "AI",
+      "count": 12,
+      "percentage": 7.5,
+      "supporting_posting_ids": [
+        "5966625143",
+        "5986470874",
+        "5985833675",
+        "5965395340",
+        "5994826359",
+        "5978647204",
+        "5979882903",
+        "5988869388",
+        "5987458676",
+        "5994949130",
+        "5988869393",
+        "5987436947"
+      ]
+    },
+    {
+      "skill": "Reporting",
+      "count": 7,
+      "percentage": 4.3,
+      "supporting_posting_ids": [
+        "5984919007",
+        "5974351528",
+        "5996926719",
+        "5987835937",
+        "5996255177",
+        "5989786317",
+        "5969969080"
+      ]
+    },
+    {
+      "skill": "SQL",
+      "count": 6,
+      "percentage": 3.7,
+      "supporting_posting_ids": [
+        "6000805227",
+        "5996767200",
+        "5979867013",
+        "5993596793",
+        "5983333856",
+        "5983734064"
+      ]
+    },
+    {
+      "skill": "Data Analytics",
+      "count": 6,
+      "percentage": 3.7,
+      "supporting_posting_ids": [
+        "6000805227",
+        "5986177203",
+        "5988869388",
+        "5996255177",
+        "5988869393",
+        "5993356835"
+      ]
+    },
+    {
+      "skill": "Data Science",
+      "count": 6,
+      "percentage": 3.7,
+      "supporting_posting_ids": [
+        "5996252513",
+        "5985833675",
+        "5965395340",
+        "5975254354",
+        "5978647204",
+        "5991334710"
+      ]
+    },
+    {
+      "skill": "Analytics",
+      "count": 6,
+      "percentage": 3.7,
+      "supporting_posting_ids": [
+        "5985833675",
+        "5979882903",
+        "5974351528",
+        "5996926719",
+        "5987835937",
+        "5989786317"
+      ]
+    },
+    {
+      "skill": "Business Intelligence",
+      "count": 5,
+      "percentage": 3.1,
+      "supporting_posting_ids": [
+        "5988869388",
+        "5989225523",
+        "5974797440",
+        "5982300432",
+        "5988869393"
+      ]
+    },
+    {
+      "skill": "Data Analysis",
+      "count": 5,
+      "percentage": 3.1,
+      "supporting_posting_ids": [
+        "5963084588",
+        "5975254354",
+        "5974797440",
+        "5964494066",
+        "5969969080"
+      ]
+    },
+    {
+      "skill": "Python",
+      "count": 4,
+      "percentage": 2.5,
+      "supporting_posting_ids": [
+        "6000805227",
+        "5993596793",
+        "5975738327",
+        "5983333856"
+      ]
+    },
+    {
+      "skill": "Sap",
+      "count": 3,
+      "percentage": 1.9,
+      "supporting_posting_ids": [
+        "5980462264",
+        "5982330424",
+        "5972408749"
+      ]
+    }
+  ]
 }
