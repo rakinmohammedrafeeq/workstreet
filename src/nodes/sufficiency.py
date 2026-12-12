@@ -1,25 +1,33 @@
 """Sufficiency checking and search broadening nodes."""
 
+from ..config import config
 from ..state import GraphState
 
 
-def check_sufficiency(state: GraphState) -> dict:
+def check_sufficiency(state: GraphState) -> str:
     """Check if we have enough postings or should broaden search.
 
-    This is a decision node used in conditional routing.
-    Returns the state unchanged - routing logic uses state values.
+    This is a routing function that returns the next node name.
 
     Args:
         state: Current graph state
 
     Returns:
-        Empty dict (no state updates)
+        "sufficient" if enough postings, "insufficient" if need more, "proceed" if max retries
     """
-    # This node doesn't update state, just used for routing
-    # The conditional edge checks:
-    # - len(state["unique_postings"]) >= MIN_POSTINGS_THRESHOLD
-    # - state["search_attempt"] >= MAX_SEARCH_RETRIES
-    return {}
+    unique_count = len(state.get("unique_postings", []))
+    search_attempt = state.get("search_attempt", 0)
+
+    # Check if we have enough postings
+    if unique_count >= config.MIN_POSTINGS_THRESHOLD:
+        return "sufficient"
+
+    # Check if we've exhausted retries
+    if search_attempt >= config.MAX_SEARCH_RETRIES:
+        return "proceed"
+
+    # Need to broaden search
+    return "insufficient"
 
 
 def broaden_search(state: GraphState) -> dict:
