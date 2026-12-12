@@ -7,7 +7,9 @@ from ..config import config
 
 
 @tool
-def search_jobs(role: str, location: str, country: str, max_results: int = 100) -> list[dict]:
+def search_jobs(
+    role: str, location: str, country: str, max_results: int = 50, max_days_old: int = 30
+) -> list[dict]:
     """Search for job postings using the Adzuna Jobs API.
 
     Use this tool to find current job market data for a specific role and location.
@@ -18,7 +20,8 @@ def search_jobs(role: str, location: str, country: str, max_results: int = 100) 
         role: Job title or role to search for (e.g., "Data Scientist", "Software Engineer")
         location: Geographic location to search in (e.g., "London", "New York", "Remote")
         country: Two-letter country code (e.g., "gb" for UK, "us" for USA, "in" for India)
-        max_results: Maximum number of results to return (default: 100, max: 100)
+        max_results: Maximum number of results to return (default: 50, max: 50)
+        max_days_old: Maximum posting age in days.
 
     Returns:
         List of job posting dictionaries with fields:
@@ -42,7 +45,7 @@ def search_jobs(role: str, location: str, country: str, max_results: int = 100) 
         return []
 
     # Limit max_results to API constraints
-    max_results = min(max_results, config.MAX_POSTINGS_PER_SEARCH)
+    max_results = max(1, min(max_results, config.MAX_POSTINGS_PER_SEARCH, 50))
 
     # Build API endpoint
     base_url = f"https://api.adzuna.com/v1/api/jobs/{country}/search/1"
@@ -54,6 +57,7 @@ def search_jobs(role: str, location: str, country: str, max_results: int = 100) 
         "results_per_page": max_results,
         "what": role,
         "where": location,
+        "max_days_old": max(1, min(max_days_old, 90)),
         "content-type": "application/json",
     }
 
