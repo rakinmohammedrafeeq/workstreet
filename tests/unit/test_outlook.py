@@ -1,6 +1,5 @@
 """Unit tests for hiring outlook assessment."""
 
-
 from src.schemas import HiringOutlook
 from src.services.outlook import assess_outlook
 

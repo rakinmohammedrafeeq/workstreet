@@ -1,6 +1,5 @@
 """Unit tests for job posting deduplication logic."""
 
-
 from src.schemas import NormalizedPosting
 from src.services.deduplication import deduplicate_postings
 

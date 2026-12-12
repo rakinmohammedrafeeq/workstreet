@@ -3,7 +3,6 @@
 Streamlit UI for evidence-backed talent market intelligence.
 """
 
-import json
 from datetime import datetime
 from uuid import uuid4
 
@@ -14,7 +13,7 @@ from langgraph.types import Command
 
 from src.config import config
 from src.graph import build_graph
-from src.schemas import ConfidenceLevel, HiringOutlook, MarketBrief
+from src.schemas import MarketBrief
 
 # Page configuration
 st.set_page_config(
@@ -371,8 +370,8 @@ def render_market_dashboard(brief: MarketBrief, state: dict):
             fig.update_layout(
                 showlegend=False,
                 height=400,
-                margin=dict(l=0, r=0, t=20, b=0),
-                yaxis=dict(autorange="reversed"),
+                margin={"l": 0, "r": 0, "t": 20, "b": 0},
+                yaxis={"autorange": "reversed"},
             )
             fig.update_traces(
                 hovertemplate="<b>%{y}</b><br>Mentioned in %{x} postings<extra></extra>"
@@ -575,7 +574,7 @@ def generate_markdown_report(brief: MarketBrief) -> str:
     """
     md = f"""# workstreet. Market Intelligence Report
 
-**Generated:** {brief.metadata.collection_timestamp}  
+**Generated:** {brief.metadata.collection_timestamp}
 **Request:** {brief.metadata.original_request}
 
 ---

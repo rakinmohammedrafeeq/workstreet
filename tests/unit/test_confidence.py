@@ -1,6 +1,5 @@
 """Unit tests for confidence level assessment."""
 
-
 from src.schemas import ConfidenceLevel
 from src.services.confidence import assess_confidence
 

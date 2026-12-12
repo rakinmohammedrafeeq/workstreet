@@ -1,6 +1,5 @@
 """Unit tests for graph conditional routing logic."""
 
-
 from src.graph import route_after_clarity, route_after_sufficiency
 
 
