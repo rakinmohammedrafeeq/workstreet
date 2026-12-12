@@ -214,7 +214,7 @@ def render_clarification_form(questions: list[str]):
     for i, question in enumerate(questions):
         answer = st.text_input(
             question,
-            key=f"clarification_q_{i}",
+            key=f"clarification_{st.session_state.thread_id}_{i}",
             placeholder="Your answer...",
         )
         answers[question] = answer
@@ -725,27 +725,10 @@ def execute_graph(request: str, currency: str):
                 # Update state
                 st.session_state.state = event
 
-                # Check if we're paused for clarification
-                if event.get("is_ambiguous") and not event.get("clarification_answers"):
-                    st.session_state.paused_for_clarification = True
-                    st.session_state.questions = event.get("clarification_questions", [])
-                    st.session_state.current_node = "clarify_request"
-                    return
-
-                # Update current node based on state changes
-                if "market_brief" in event and event["market_brief"]:
-                    st.session_state.current_node = "generate_report"
-                    st.session_state.market_brief = MarketBrief(**event["market_brief"])
-                    st.session_state.processing = False
-                    st.success("✅ Research complete!")
-                    return
-
-        st.session_state.processing = False
-
-    except Exception as e:
-        st.session_state.processing = False
-        st.error(f"❌ An error occurred: {str(e)}")
-        st.exception(e)
+            # Consume the stream until the actual interrupt is checkpointed.
+            finish_run()
+    except Exception as exc:
+        record_failure(exc)
 
 
 def resume_graph(answers: dict[str, str]):
@@ -772,22 +755,37 @@ def resume_graph(answers: dict[str, str]):
                 # Update state
                 st.session_state.state = event
 
-                # Check for completion
-                if "market_brief" in event and event["market_brief"]:
-                    st.session_state.current_node = "generate_report"
-                    st.session_state.market_brief = MarketBrief(**event["market_brief"])
-                    st.session_state.processing = False
-                    st.session_state.paused_for_clarification = False
-                    st.session_state.questions = []
-                    st.success("✅ Research complete!")
-                    return
+            finish_run()
+    except Exception as exc:
+        record_failure(exc)
 
-        st.session_state.processing = False
 
-    except Exception as e:
-        st.session_state.processing = False
-        st.error(f"❌ An error occurred: {str(e)}")
-        st.exception(e)
+def record_failure(exc: Exception):
+    """Persist a safe error across reruns without exposing credentials."""
+    st.session_state.processing = False
+    st.session_state.paused_for_clarification = False
+    st.session_state.run_error = (
+        f"Research stopped ({type(exc).__name__}). Check your Gemini model, access and quota "
+        "and your Adzuna account, then start a new search."
+    )
+
+
+def finish_run():
+    session = st.session_state
+    session.processing = False
+    snapshot = session.graph.get_state(session.config)
+    session.state = snapshot.values
+    session.paused_for_clarification = bool(snapshot.next and any(t.interrupts for t in snapshot.tasks))
+    if session.paused_for_clarification:
+        session.questions = snapshot.values["clarification_questions"]
+        session.current_node = "clarify_request"
+        return
+    session.questions = []
+    session.current_node = None
+    if not snapshot.values.get("unique_postings"):
+        session.run_error = "No listings returned. Try another role or check Adzuna and Gemini access."
+        return
+    session.market_brief = MarketBrief.model_validate(snapshot.values["market_brief"])
 
 
 def main():
@@ -807,6 +805,9 @@ def main():
 
     # Handle form submission
     if submitted and request_text:
+        st.session_state.run_error = None
+        st.session_state.state = None
+        st.session_state.current_node = None
         st.session_state.processing = True
         st.session_state.paused_for_clarification = False
         st.session_state.questions = []
@@ -818,6 +819,9 @@ def main():
         if request_text and currency:
             execute_graph(request_text, currency)
             st.rerun()
+
+    if st.session_state.get("run_error"):
+        st.error(st.session_state.run_error)
 
     # Handle clarification if needed
     if st.session_state.paused_for_clarification and st.session_state.questions:
