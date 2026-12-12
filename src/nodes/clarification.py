@@ -30,9 +30,10 @@ def clarify_request(state: GraphState) -> dict:
             "questions": questions,
             "message": "Please provide answers to continue the market research.",
         }
-        interrupt(value=interrupt_value)
-        # Execution will resume after user provides answers
-        return {}
+        reply = interrupt(interrupt_value)
+        answers = reply.get("answers", reply) if isinstance(reply, dict) else {}
+        if not answers or not all(str(answers.get(q, "")).strip() for q in questions):
+            raise ValueError("Please answer all clarification questions.")
 
     # Second pass: parse the answers
     if not config.is_valid():
@@ -52,6 +53,7 @@ def clarify_request(state: GraphState) -> dict:
 
     prompt = f"""Parse the following Q&A to extract hiring request details:
 
+Original request: {state.get("original_request", "")}
 {qa_text}
 
 Extract:
@@ -73,11 +75,12 @@ If any field is not clear, use 'unknown' for role/location, 'us' for country, an
     seniority = parts[3] if len(parts) > 3 else ""
 
     return {
+        "clarification_answers": answers,
         "canonical_role": canonical_role,
         "location": location,
         "country": country.lower(),
         "seniority": seniority,
         "employment_type": "full_time",  # Default
-        "currency": "USD",  # Default
+        "currency": state.get("currency", "USD"),
         "is_ambiguous": False,  # Clear now
     }
