@@ -1,17 +1,21 @@
 {
-  "thread_id": "sample-ambiguous-texas-eng",
-  "clarification_needed": true,
+  "original_request": "Engineer, Texas",
   "clarification_qa": {
-    "discipline": "Software Engineering",
-    "location": "Austin",
-    "seniority": "Mid-level"
+    "Which engineering discipline are you hiring for?": "Software Engineering",
+    "Which city and country should we search?": "Austin, Texas, United States",
+    "What seniority level should we target?": "Mid-level"
   },
-  "search_attempts": 1,
-  "total_postings_fetched": null,
-  "duplicates_removed": null,
-  "relevant_postings": null,
-  "analyzed_postings": null,
-  "execution_time_seconds": null,
+  "search_rounds": 1,
+  "raw_posting_count": 193,
+  "duplicate_count": 9,
+  "relevant_posting_count": 184,
+  "analyzed_posting_count": 184,
+  "salary_coverage_percent": 20.1,
+  "assumptions": [
+    "Assuming 'mid' seniority maps to 3-5 years of experience, which is often omitted in job titles but implied in the description.",
+    "Assuming the search should focus on generalist software engineering roles rather than highly specialized niches (like embedded or kernel) unless specified."
+  ],
+  "warnings": [],
   "api_errors": [],
-  "note": "This is a placeholder. Run 'python scripts/generate_samples.py' with valid API keys to generate real data."
+  "collection_timestamp": "2026-12-12T11:02:15.687407"
 }
