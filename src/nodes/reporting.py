@@ -1,6 +1,6 @@
 """Reporting node: generate final market brief."""
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from ..schemas import (
     ConfidenceLevel,
@@ -46,6 +46,14 @@ def generate_report(state: GraphState) -> dict:
     skill_diversity = skills_data.get("total_unique_skills", 0)
     hiring_outlook, outlook_reason = assess_outlook(unique_count, skill_diversity, search_attempts)
 
+    postings = state.get("unique_postings", [])
+    ids = [str(p["posting_id"]) for p in postings]
+    pay_ids = [
+        str(p["posting_id"])
+        for p in postings
+        if not p.get("is_predicted_salary")
+        and (p.get("salary_min") is not None or p.get("salary_max") is not None)
+    ]
     # Build insights
     # Demand insight
     total_postings = demand_metrics.get("total_postings", 0)
@@ -55,7 +63,7 @@ def generate_report(state: GraphState) -> dict:
         finding=demand_finding,
         confidence=confidence_level,
         supporting_count=total_postings,
-        evidence_ids=[],
+        evidence_ids=ids,
         limitations="Data limited to Adzuna API coverage" if total_postings < 50 else None,
     )
 
@@ -85,7 +93,7 @@ def generate_report(state: GraphState) -> dict:
         finding=comp_finding,
         confidence=comp_confidence,
         supporting_count=salary_count,
-        evidence_ids=[],
+        evidence_ids=pay_ids,
         limitations=f"Only {salary_coverage * 100:.0f}% of postings disclosed salary"
         if salary_coverage < 0.5
         else None,
@@ -107,7 +115,9 @@ def generate_report(state: GraphState) -> dict:
         finding=skills_finding,
         confidence=skills_confidence,
         supporting_count=analyzed_count,
-        evidence_ids=[],
+        evidence_ids=sorted(
+            {ref for skill in top_skills_objs for ref in skill.supporting_posting_ids}
+        ),
         limitations="Based on LLM extraction from job descriptions",
     )
 
@@ -127,6 +137,11 @@ def generate_report(state: GraphState) -> dict:
         top_skills=top_skill_names_list,
     )
 
+    notes = list(state.get("warnings", []))
+    if unique_count < 20:
+        notes.append(f"Only {unique_count} unique postings. Treat the results as directional.")
+    if state.get("failed_batch_count"):
+        notes.append("One or more skill batches failed. Skill coverage is incomplete.")
     # Build metadata
     clarification_qa = {}
     if state.get("clarification_answers"):
@@ -142,9 +157,11 @@ def generate_report(state: GraphState) -> dict:
         analyzed_posting_count=analyzed_count,
         salary_coverage_percent=salary_stats.get("disclosure_percent"),
         assumptions=state.get("assumptions", []),
-        warnings=state.get("warnings", []),
+        warnings=notes,
         api_errors=state.get("api_errors", []),
-        collection_timestamp=state.get("collection_timestamp", datetime.now(UTC).isoformat()),
+        collection_timestamp=state.get(
+            "collection_timestamp", datetime.now(timezone.utc).isoformat()
+        ),
     )
 
     # Build summary
@@ -168,6 +185,7 @@ def generate_report(state: GraphState) -> dict:
     )
 
     return {
+        "warnings": notes,
         "market_brief": brief.model_dump(),
         "confidence_level": confidence_level.value,
         "hiring_outlook": hiring_outlook.value,
