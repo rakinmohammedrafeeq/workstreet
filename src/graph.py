@@ -10,7 +10,6 @@ from .nodes import (
     analyze_market,
     assess_clarity,
     broaden_search,
-    check_sufficiency,
     clarify_request,
     execute_search,
     generate_report,
@@ -70,8 +69,8 @@ def build_graph() -> StateGraph:
     2a. If ambiguous: clarify_request -> plan_search
     2b. If clear: plan_search
     3. plan_search -> execute_search
-    4. execute_search -> check_sufficiency
-    5. check_sufficiency -> conditional routing
+    4. execute_search -> conditional routing
+    5. route_after_sufficiency selects the next node
     5a. If sufficient: analyze_market
     5b. If insufficient: broaden_search -> execute_search (loop)
     6. analyze_market -> generate_report
@@ -88,7 +87,6 @@ def build_graph() -> StateGraph:
     workflow.add_node("clarify_request", clarify_request)
     workflow.add_node("plan_search", plan_search)
     workflow.add_node("execute_search", execute_search)
-    workflow.add_node("check_sufficiency", check_sufficiency)
     workflow.add_node("broaden_search", broaden_search)
     workflow.add_node("analyze_market", analyze_market)
     workflow.add_node("generate_report", generate_report)
@@ -113,12 +111,9 @@ def build_graph() -> StateGraph:
     # plan_search -> execute_search
     workflow.add_edge("plan_search", "execute_search")
 
-    # execute_search -> check_sufficiency
-    workflow.add_edge("execute_search", "check_sufficiency")
-
     # Conditional: check_sufficiency -> analyze_market OR broaden_search
     workflow.add_conditional_edges(
-        "check_sufficiency",
+        "execute_search",
         route_after_sufficiency,
         {
             "analyze_market": "analyze_market",
