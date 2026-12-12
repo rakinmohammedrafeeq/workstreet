@@ -26,6 +26,17 @@ def assess_clarity(state: GraphState) -> dict:
     """
     original_request = state.get("original_request", "")
 
+    # A bare engineering title has multiple disciplines and needs a scope.
+    if original_request.lower().split(",")[0].strip() in {"engineer", "engineers"}:
+        return {
+            "is_ambiguous": True,
+            "clarification_questions": [
+                "Which engineering discipline are you hiring for?",
+                "Which city and country should we search?",
+                "What seniority level should we target?",
+            ],
+        }
+
     if not config.is_valid():
         return {
             "is_ambiguous": False,
@@ -94,13 +105,14 @@ Format as: role|location|country"""
             "country": country.lower(),
             "clarification_questions": [],
             "employment_type": "full_time",  # Default
-            "currency": "USD",  # Default
+            "currency": state.get("currency", "USD"),
             "seniority": "",
         }
     else:
         return {
             "is_ambiguous": True,
-            "clarification_questions": assessment.questions[:3],  # Max 3 questions
+            "clarification_questions": assessment.questions[:3]
+            or ["Which role, city and country should we search?"],  # Max 3 questions
             "canonical_role": "",
             "location": "",
             "country": "",
