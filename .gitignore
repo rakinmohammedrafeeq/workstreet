@@ -71,6 +71,9 @@ Joveo_Talent_Agent_Assessment.pdf
 *private*
 *credentials*.json
 
+# Personal interview prep (keep local)
+docs/interview_guide.md
+
 # LangSmith and traces
 .langsmith/
 
