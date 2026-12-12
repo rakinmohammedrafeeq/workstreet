@@ -1,13 +1,12 @@
 {
   "questions": [
-    "Which engineering discipline are you hiring for? (e.g., Software, Mechanical, Civil, Electrical, Chemical)",
-    "Which city or region in Texas? (e.g., Austin, Houston, Dallas, San Antonio, Fort Worth)",
-    "What seniority level are you targeting? (e.g., Entry-level, Mid-level, Senior, Lead)"
+    "Which engineering discipline are you hiring for?",
+    "Which city and country should we search?",
+    "What seniority level should we target?"
   ],
   "answers": {
-    "discipline": "Software Engineering",
-    "location": "Austin",
-    "seniority": "Mid-level"
-  },
-  "refined_request": "Mid-level Software Engineer, Austin, Texas"
+    "Which engineering discipline are you hiring for?": "Software Engineering",
+    "Which city and country should we search?": "Austin, Texas, United States",
+    "What seniority level should we target?": "Mid-level"
+  }
 }
