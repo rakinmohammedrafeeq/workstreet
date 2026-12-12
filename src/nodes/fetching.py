@@ -41,10 +41,12 @@ def execute_search(state: GraphState) -> dict:
     all_titles = [canonical_role] + title_variants if title_variants else [canonical_role]
 
     # Collect all raw postings from multiple searches
-    all_raw_postings = []
-    seen_ids = set()
+    all_raw_postings = list(state.get("raw_postings", []))
+    seen_ids = {p["id"] for p in all_raw_postings}
+    warnings = list(state.get("warnings", []))
+    days = state.get("date_range_days", 30)
 
-    for title in all_titles:
+    for title in dict.fromkeys(all_titles[:5]):
         try:
             # Create a prompt for the model
             prompt = f"""Search for job postings for the role "{title}" in {location}, {country}.
@@ -52,45 +54,53 @@ Use the search_jobs tool with these parameters:
 - role: {title}
 - location: {location}
 - country: {country}
-- max_results: {max_results}
+- max_results: {min(max_results, 50)}
+- max_days_old: {days}
 
 Execute the search and return the results."""
 
             # Invoke with tool calling
             response = llm_with_tools.invoke(prompt)
 
-            # Check if tool was called
-            if hasattr(response, "tool_calls") and response.tool_calls:
-                # Tool was invoked - results should be in the response
-                # For direct tool calling, we'll invoke the tool directly
-                results = search_jobs.invoke(
-                    {
-                        "role": title,
-                        "location": location,
-                        "country": country,
-                        "max_results": max_results,
-                    }
-                )
-
-                # Add results, avoiding duplicates by ID
-                for posting in results:
-                    posting_id = posting.get("id", "")
-                    if posting_id and posting_id not in seen_ids:
-                        seen_ids.add(posting_id)
-                        # Add country to raw posting
-                        posting["country"] = country
-                        all_raw_postings.append(posting)
-
-        except Exception as e:
-            # Log error but continue with other searches
-            warnings = state.get("warnings", [])
-            warnings.append(f"Search failed for '{title}': {e!s}")
+            calls = [c for c in response.tool_calls if c["name"] == search_jobs.name]
+            if not calls:
+                warnings.append("The model did not request a search for one title.")
+                continue
+            args = calls[0]["args"]
+            # Keep the approved market and date window fixed across title variants.
+            results = search_jobs.invoke(
+                {
+                    "role": str(args.get("role") or title)[:120],
+                    "location": location,
+                    "country": country,
+                    "max_results": min(int(args.get("max_results") or 50), max_results, 50),
+                    "max_days_old": days,
+                }
+            )
+            for posting in results:
+                posting_id = posting.get("id")
+                if posting_id and posting_id not in seen_ids:
+                    seen_ids.add(posting_id)
+                    all_raw_postings.append({**posting, "country": country})
+        except Exception:
+            warnings.append("One title search failed. Check provider access and quotas.")
 
     # Normalize all postings
     normalized_postings = []
     for raw in all_raw_postings:
         try:
             normalized = normalize_posting(raw)
+            normalized.salary_currency = {
+                "us": "USD",
+                "in": "INR",
+                "gb": "GBP",
+                "ca": "CAD",
+                "au": "AUD",
+                "de": "EUR",
+                "fr": "EUR",
+            }.get(country)
+            if not normalized.salary_currency:
+                normalized.salary_min = normalized.salary_max = None
             normalized_postings.append(normalized)
         except Exception:
             # Skip invalid postings and continue
@@ -100,6 +110,11 @@ Execute the search and return the results."""
     unique_postings, duplicate_count = deduplicate_postings(normalized_postings)
 
     return {
+        "warnings": list(dict.fromkeys(warnings)),
+        "currency": next(
+            (p.salary_currency for p in unique_postings if p.salary_currency),
+            state.get("currency", "USD"),
+        ),
         "raw_postings": all_raw_postings,
         "unique_postings": [p.model_dump() for p in unique_postings],
         "posting_ids": {p.posting_id for p in unique_postings},
