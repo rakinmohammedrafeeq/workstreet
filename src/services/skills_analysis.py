@@ -186,11 +186,14 @@ def normalize_skill(skill: str) -> str:
     Returns:
         Normalized skill name, or empty string if invalid
     """
-    if not skill:
+    if not skill or not skill.strip():
         return ""
 
+    # Trim whitespace
+    skill = skill.strip()
+    
     # Lowercase for lookup
-    skill_lower = skill.lower().strip()
+    skill_lower = skill.lower()
 
     # Check aliases
     if skill_lower in SKILL_ALIASES:
