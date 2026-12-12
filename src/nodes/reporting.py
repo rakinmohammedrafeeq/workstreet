@@ -44,25 +44,19 @@ def generate_report(state: GraphState) -> dict:
 
     # Assess outlook
     skill_diversity = skills_data.get("total_unique_skills", 0)
-    hiring_outlook, outlook_reason = assess_outlook(
-        unique_count, skill_diversity, search_attempts
-    )
+    hiring_outlook, outlook_reason = assess_outlook(unique_count, skill_diversity, search_attempts)
 
     # Build insights
     # Demand insight
     total_postings = demand_metrics.get("total_postings", 0)
     unique_employers = demand_metrics.get("unique_employers", 0)
-    demand_finding = (
-        f"Found {total_postings} active job postings from {unique_employers} employers"
-    )
+    demand_finding = f"Found {total_postings} active job postings from {unique_employers} employers"
     demand_insight = Insight(
         finding=demand_finding,
         confidence=confidence_level,
         supporting_count=total_postings,
         evidence_ids=[],
-        limitations="Data limited to Adzuna API coverage"
-        if total_postings < 50
-        else None,
+        limitations="Data limited to Adzuna API coverage" if total_postings < 50 else None,
     )
 
     # Compensation insight
@@ -73,7 +67,9 @@ def generate_report(state: GraphState) -> dict:
     currency = salary_stats.get("currency", "USD")
 
     if median_salary:
-        comp_finding = f"Median salary: {currency} {median_salary:,.0f} (range: {p25:,.0f} - {p75:,.0f})"
+        comp_finding = (
+            f"Median salary: {currency} {median_salary:,.0f} (range: {p25:,.0f} - {p75:,.0f})"
+        )
         comp_confidence = (
             ConfidenceLevel.HIGH
             if salary_count >= 30
@@ -148,9 +144,7 @@ def generate_report(state: GraphState) -> dict:
         assumptions=state.get("assumptions", []),
         warnings=state.get("warnings", []),
         api_errors=state.get("api_errors", []),
-        collection_timestamp=state.get(
-            "collection_timestamp", datetime.now(UTC).isoformat()
-        ),
+        collection_timestamp=state.get("collection_timestamp", datetime.now(UTC).isoformat()),
     )
 
     # Build summary

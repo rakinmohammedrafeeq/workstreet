@@ -5,9 +5,7 @@ import statistics
 from ..schemas import NormalizedPosting
 
 
-def analyze_salaries(
-    postings: list[NormalizedPosting], target_currency: str = "USD"
-) -> dict:
+def analyze_salaries(postings: list[NormalizedPosting], target_currency: str = "USD") -> dict:
     """Analyze salary data and compute compensation statistics.
 
     Normalizes all salaries to annual amounts, filters out predicted salaries,

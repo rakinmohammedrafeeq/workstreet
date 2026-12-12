@@ -1,6 +1,5 @@
 """Unit tests for salary analysis and compensation calculations."""
 
-import pytest
 
 from src.schemas import NormalizedPosting
 from src.services.salary_analysis import analyze_salaries

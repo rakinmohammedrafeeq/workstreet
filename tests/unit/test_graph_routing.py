@@ -1,6 +1,5 @@
 """Unit tests for graph conditional routing logic."""
 
-import pytest
 
 from src.graph import route_after_clarity, route_after_sufficiency
 
@@ -59,9 +58,7 @@ class TestSufficiencyRouting:
         # Assert
         assert next_node == "analyze_market"
 
-    def test_insufficient_postings_routes_to_broadening(
-        self, insufficient_postings_state
-    ):
+    def test_insufficient_postings_routes_to_broadening(self, insufficient_postings_state):
         """Verify that insufficient postings (<20) route to broaden_search."""
         # Arrange
         state = insufficient_postings_state
@@ -91,9 +88,7 @@ class TestSufficiencyRouting:
         # Arrange
         from src.config import config
 
-        postings = [
-            {"posting_id": f"p{i}"} for i in range(config.MIN_POSTINGS_THRESHOLD)
-        ]
+        postings = [{"posting_id": f"p{i}"} for i in range(config.MIN_POSTINGS_THRESHOLD)]
         state = {
             "unique_postings": postings,
             "search_attempt": 0,
@@ -111,9 +106,7 @@ class TestSufficiencyRouting:
         # Arrange
         from src.config import config
 
-        postings = [
-            {"posting_id": f"p{i}"} for i in range(config.MIN_POSTINGS_THRESHOLD - 1)
-        ]
+        postings = [{"posting_id": f"p{i}"} for i in range(config.MIN_POSTINGS_THRESHOLD - 1)]
         state = {
             "unique_postings": postings,
             "search_attempt": 0,

@@ -73,9 +73,7 @@ def analyze_market(state: GraphState) -> dict:
         employer = posting.employer
         employer_counts[employer] = employer_counts.get(employer, 0) + 1
 
-    top_employers = sorted(employer_counts.items(), key=lambda x: x[1], reverse=True)[
-        :10
-    ]
+    top_employers = sorted(employer_counts.items(), key=lambda x: x[1], reverse=True)[:10]
 
     demand_metrics = {
         "total_postings": len(postings),

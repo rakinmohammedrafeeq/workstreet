@@ -1,6 +1,5 @@
 """Unit tests for hiring outlook assessment."""
 
-import pytest
 
 from src.schemas import HiringOutlook
 from src.services.outlook import assess_outlook
@@ -17,9 +16,7 @@ class TestHardToFill:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.HARD_TO_FILL
@@ -34,9 +31,7 @@ class TestHardToFill:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.HARD_TO_FILL
@@ -49,9 +44,7 @@ class TestHardToFill:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook != HiringOutlook.HARD_TO_FILL
@@ -65,9 +58,7 @@ class TestHardToFill:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook != HiringOutlook.HARD_TO_FILL
@@ -85,9 +76,7 @@ class TestCompetitive:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.COMPETITIVE
@@ -102,9 +91,7 @@ class TestCompetitive:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.COMPETITIVE
@@ -119,9 +106,7 @@ class TestCompetitive:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.COMPETITIVE
@@ -134,9 +119,7 @@ class TestCompetitive:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.COMPETITIVE
@@ -153,9 +136,7 @@ class TestFavourable:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.FAVOURABLE
@@ -171,9 +152,7 @@ class TestFavourable:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.FAVOURABLE
@@ -188,9 +167,7 @@ class TestFavourable:
         search_attempts = 2
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.FAVOURABLE
@@ -245,9 +222,7 @@ class TestEdgeCases:
         search_attempts = 1
 
         # Act
-        outlook, reason = assess_outlook(
-            posting_count, skill_diversity, search_attempts
-        )
+        outlook, reason = assess_outlook(posting_count, skill_diversity, search_attempts)
 
         # Assert
         assert outlook == HiringOutlook.HARD_TO_FILL

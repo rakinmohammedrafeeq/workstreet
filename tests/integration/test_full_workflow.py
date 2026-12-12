@@ -1,19 +1,18 @@
 """Integration tests for end-to-end workflow with mocked dependencies."""
 
-import pytest
 from src.graph import route_after_clarity, route_after_sufficiency
-from src.services.salary_analysis import analyze_salaries
-from src.services.deduplication import deduplicate_postings
-from src.services.skills_analysis import aggregate_skills
-from src.services.confidence import assess_confidence
-from src.services.outlook import assess_outlook
 from src.schemas import (
     BatchAnalysisResult,
     BatchSkillExtraction,
-    NormalizedPosting,
     ConfidenceLevel,
     HiringOutlook,
+    NormalizedPosting,
 )
+from src.services.confidence import assess_confidence
+from src.services.deduplication import deduplicate_postings
+from src.services.outlook import assess_outlook
+from src.services.salary_analysis import analyze_salaries
+from src.services.skills_analysis import aggregate_skills
 
 
 class TestIntegratedWorkflowComponents:
@@ -160,9 +159,7 @@ class TestIntegratedWorkflowComponents:
         skills = aggregate_skills(batch_results)
 
         # Step 5: Confidence and outlook
-        confidence, _ = assess_confidence(
-            len(unique), salary_stats["disclosure_percent"], 1
-        )
+        confidence, _ = assess_confidence(len(unique), salary_stats["disclosure_percent"], 1)
         outlook, _ = assess_outlook(len(unique), len(skills), 1)
 
         # Assert - Verify complete flow produces valid insights
@@ -206,9 +203,7 @@ class TestIntegratedWorkflowComponents:
             BatchAnalysisResult(
                 batch_id=1,
                 postings_analyzed=1,
-                skill_extractions=[
-                    BatchSkillExtraction(posting_id="job_1", skills=["Python"])
-                ],
+                skill_extractions=[BatchSkillExtraction(posting_id="job_1", skills=["Python"])],
             )
         ]
         skills = aggregate_skills(batch_results)

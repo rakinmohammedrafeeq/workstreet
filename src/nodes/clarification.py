@@ -40,8 +40,7 @@ def clarify_request(state: GraphState) -> dict:
             "canonical_role": "unknown",
             "location": "unknown",
             "country": "us",
-            "warnings": state.get("warnings", [])
-            + ["Cannot parse answers without GOOGLE_API_KEY"],
+            "warnings": state.get("warnings", []) + ["Cannot parse answers without GOOGLE_API_KEY"],
         }
 
     llm = ChatGoogleGenerativeAI(
@@ -49,9 +48,7 @@ def clarify_request(state: GraphState) -> dict:
     )
 
     # Combine questions and answers for context
-    qa_text = "\n".join(
-        [f"Q: {q}\nA: {answers.get(q, 'Not answered')}" for q in questions]
-    )
+    qa_text = "\n".join([f"Q: {q}\nA: {answers.get(q, 'Not answered')}" for q in questions])
 
     prompt = f"""Parse the following Q&A to extract hiring request details:
 

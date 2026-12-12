@@ -7,9 +7,7 @@ from ..config import config
 
 
 @tool
-def search_jobs(
-    role: str, location: str, country: str, max_results: int = 100
-) -> list[dict]:
+def search_jobs(role: str, location: str, country: str, max_results: int = 100) -> list[dict]:
     """Search for job postings using the Adzuna Jobs API.
 
     Use this tool to find current job market data for a specific role and location.

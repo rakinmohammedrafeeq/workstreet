@@ -38,9 +38,7 @@ def execute_search(state: GraphState) -> dict:
     max_results = state.get("target_posting_count", 100)
 
     # Build all titles to search
-    all_titles = (
-        [canonical_role] + title_variants if title_variants else [canonical_role]
-    )
+    all_titles = [canonical_role] + title_variants if title_variants else [canonical_role]
 
     # Collect all raw postings from multiple searches
     all_raw_postings = []

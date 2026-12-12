@@ -56,10 +56,7 @@ def route_after_sufficiency(
     # Proceed to analysis if:
     # - We have enough postings, OR
     # - We've exhausted retry attempts
-    if (
-        unique_count >= config.MIN_POSTINGS_THRESHOLD
-        or attempt >= config.MAX_SEARCH_RETRIES
-    ):
+    if unique_count >= config.MIN_POSTINGS_THRESHOLD or attempt >= config.MAX_SEARCH_RETRIES:
         return "analyze_market"
 
     return "broaden_search"

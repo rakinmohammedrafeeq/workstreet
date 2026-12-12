@@ -1,6 +1,5 @@
 """Unit tests for confidence level assessment."""
 
-import pytest
 
 from src.schemas import ConfidenceLevel
 from src.services.confidence import assess_confidence
@@ -17,9 +16,7 @@ class TestHighConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.HIGH
@@ -34,9 +31,7 @@ class TestHighConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.HIGH
@@ -50,9 +45,7 @@ class TestHighConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.HIGH
@@ -65,9 +58,7 @@ class TestHighConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level != ConfidenceLevel.HIGH
@@ -85,9 +76,7 @@ class TestMediumConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.MEDIUM
@@ -102,9 +91,7 @@ class TestMediumConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.MEDIUM
@@ -119,9 +106,7 @@ class TestMediumConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.MEDIUM
@@ -134,9 +119,7 @@ class TestMediumConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.MEDIUM
@@ -153,9 +136,7 @@ class TestLowConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.LOW
@@ -170,9 +151,7 @@ class TestLowConfidence:
         search_attempts = 1
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.LOW
@@ -187,9 +166,7 @@ class TestLowConfidence:
         search_attempts = 3
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.LOW
@@ -203,9 +180,7 @@ class TestLowConfidence:
         search_attempts = 2
 
         # Act
-        level, reason = assess_confidence(
-            posting_count, salary_coverage, search_attempts
-        )
+        level, reason = assess_confidence(posting_count, salary_coverage, search_attempts)
 
         # Assert
         assert level == ConfidenceLevel.LOW

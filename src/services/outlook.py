@@ -43,9 +43,7 @@ def assess_outlook(
 
     # Favourable
     if posting_count < 10:
-        reason = (
-            f"Favourable market with limited competition ({posting_count} postings)"
-        )
+        reason = f"Favourable market with limited competition ({posting_count} postings)"
     else:
         reason = f"Favourable market with moderate demand ({posting_count} postings)"
 

@@ -29,9 +29,7 @@ SKILL_ALIASES = {
 }
 
 
-def extract_skills_batch(
-    postings: list[NormalizedPosting], batch_id: int
-) -> BatchAnalysisResult:
+def extract_skills_batch(postings: list[NormalizedPosting], batch_id: int) -> BatchAnalysisResult:
     """Extract skills from a batch of job postings using LLM with structured output.
 
     Args:
@@ -90,9 +88,7 @@ Return only the skill names, without descriptions or categories."""
                 # Try to split by newlines first, then commas
                 if "\n" in skills_text:
                     skills = [
-                        s.strip().strip("-•*").strip()
-                        for s in skills_text.split("\n")
-                        if s.strip()
+                        s.strip().strip("-•*").strip() for s in skills_text.split("\n") if s.strip()
                     ]
                 else:
                     skills = [s.strip() for s in skills_text.split(",") if s.strip()]
@@ -107,9 +103,7 @@ Return only the skill names, without descriptions or categories."""
                     and not s.lower().startswith("note")
                 ]
 
-            extraction = BatchSkillExtraction(
-                posting_id=posting.posting_id, skills=skills
-            )
+            extraction = BatchSkillExtraction(posting_id=posting.posting_id, skills=skills)
             extractions.append(extraction)
 
         except Exception:
@@ -191,7 +185,7 @@ def normalize_skill(skill: str) -> str:
 
     # Trim whitespace
     skill = skill.strip()
-    
+
     # Lowercase for lookup
     skill_lower = skill.lower()
 

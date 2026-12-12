@@ -191,9 +191,7 @@ def render_request_form():
             help="Preferred currency for salary reporting",
         )
 
-        submitted = st.button(
-            "🚀 Start Research", type="primary", use_container_width=True
-        )
+        submitted = st.button("🚀 Start Research", type="primary", use_container_width=True)
 
         if submitted and not request_text.strip():
             st.error("Please enter a hiring request")
@@ -731,9 +729,7 @@ def execute_graph(request: str, currency: str):
                 # Check if we're paused for clarification
                 if event.get("is_ambiguous") and not event.get("clarification_answers"):
                     st.session_state.paused_for_clarification = True
-                    st.session_state.questions = event.get(
-                        "clarification_questions", []
-                    )
+                    st.session_state.questions = event.get("clarification_questions", [])
                     st.session_state.current_node = "clarify_request"
                     return
 
@@ -837,9 +833,7 @@ def main():
 
     # Display dashboard if report is ready
     if st.session_state.market_brief:
-        render_market_dashboard(
-            st.session_state.market_brief, st.session_state.state or {}
-        )
+        render_market_dashboard(st.session_state.market_brief, st.session_state.state or {})
         st.markdown("---")
         render_export_buttons(st.session_state.market_brief)
 

@@ -57,22 +57,12 @@ class SearchPlan(BaseModel):
         default_factory=list, description="Alternative job titles (2-4 variants)"
     )
     location: str = Field(description="Geographic target")
-    country_code: str = Field(
-        description="Two-letter country code (e.g., 'gb', 'us', 'in')"
-    )
+    country_code: str = Field(description="Two-letter country code (e.g., 'gb', 'us', 'in')")
     date_range_days: int = Field(default=30, description="How many days back to search")
-    target_count: int = Field(
-        default=100, description="Target number of postings to collect"
-    )
-    seniority: str | None = Field(
-        default=None, description="Seniority level if specified"
-    )
-    employment_type: str = Field(
-        default="full_time", description="Employment type filter"
-    )
-    currency: str = Field(
-        default="USD", description="Preferred currency for salary reporting"
-    )
+    target_count: int = Field(default=100, description="Target number of postings to collect")
+    seniority: str | None = Field(default=None, description="Seniority level if specified")
+    employment_type: str = Field(default="full_time", description="Employment type filter")
+    currency: str = Field(default="USD", description="Preferred currency for salary reporting")
     assumptions: list[str] = Field(
         default_factory=list, description="Assumptions made when details unclear"
     )
@@ -105,9 +95,7 @@ class NormalizedPosting(BaseModel):
     # Metadata
     employment_type: str = Field(default="unknown")
     source_url: str | None = None
-    is_relevant: bool = Field(
-        default=True, description="Whether posting is relevant to the search"
-    )
+    is_relevant: bool = Field(default=True, description="Whether posting is relevant to the search")
 
 
 # Analysis schemas
@@ -190,9 +178,7 @@ class MarketBrief(BaseModel):
     """Complete validated market intelligence report."""
 
     # Summary
-    summary: str = Field(
-        description="2-3 sentence overview of the market for this role"
-    )
+    summary: str = Field(description="2-3 sentence overview of the market for this role")
 
     # Insights
     demand_insight: Insight = Field(description="Hiring demand and volume")
@@ -204,9 +190,7 @@ class MarketBrief(BaseModel):
 
     # Hiring outlook
     hiring_outlook: HiringOutlook
-    outlook_reason: str = Field(
-        description="One-line explanation of outlook assessment"
-    )
+    outlook_reason: str = Field(description="One-line explanation of outlook assessment")
 
     # Run metadata
     metadata: RunMetadata

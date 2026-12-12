@@ -1,13 +1,11 @@
 """Unit tests for skill extraction and normalization."""
 
-import pytest
 from unittest.mock import Mock, patch
 
 from src.schemas import (
     BatchAnalysisResult,
     BatchSkillExtraction,
     NormalizedPosting,
-    SkillFrequency,
 )
 from src.services.skills_analysis import (
     aggregate_skills,
@@ -142,21 +140,15 @@ class TestBatchAggregation:
                 batch_id=1,
                 postings_analyzed=2,
                 skill_extractions=[
-                    BatchSkillExtraction(
-                        posting_id="post_1", skills=["Python", "Django"]
-                    ),
-                    BatchSkillExtraction(
-                        posting_id="post_2", skills=["Python", "Flask"]
-                    ),
+                    BatchSkillExtraction(posting_id="post_1", skills=["Python", "Django"]),
+                    BatchSkillExtraction(posting_id="post_2", skills=["Python", "Flask"]),
                 ],
             ),
             BatchAnalysisResult(
                 batch_id=2,
                 postings_analyzed=1,
                 skill_extractions=[
-                    BatchSkillExtraction(
-                        posting_id="post_3", skills=["Python", "FastAPI"]
-                    ),
+                    BatchSkillExtraction(posting_id="post_3", skills=["Python", "FastAPI"]),
                 ],
             ),
         ]
@@ -186,9 +178,7 @@ class TestBatchAggregation:
                 batch_id=2,
                 postings_analyzed=1,
                 skill_extractions=[
-                    BatchSkillExtraction(
-                        posting_id="post_1", skills=["Python"]
-                    ),  # Same posting
+                    BatchSkillExtraction(posting_id="post_1", skills=["Python"]),  # Same posting
                 ],
             ),
         ]
@@ -213,9 +203,7 @@ class TestSkillFrequencyCalculation:
                 batch_id=1,
                 postings_analyzed=10,
                 skill_extractions=[
-                    BatchSkillExtraction(
-                        posting_id=f"post_{i}", skills=["Python"] if i < 7 else []
-                    )
+                    BatchSkillExtraction(posting_id=f"post_{i}", skills=["Python"] if i < 7 else [])
                     for i in range(10)
                 ],
             )
@@ -237,15 +225,9 @@ class TestSkillFrequencyCalculation:
                 batch_id=1,
                 postings_analyzed=5,
                 skill_extractions=[
-                    BatchSkillExtraction(
-                        posting_id="post_1", skills=["Python", "Django"]
-                    ),
-                    BatchSkillExtraction(
-                        posting_id="post_2", skills=["Python", "Flask"]
-                    ),
-                    BatchSkillExtraction(
-                        posting_id="post_3", skills=["Python", "FastAPI"]
-                    ),
+                    BatchSkillExtraction(posting_id="post_1", skills=["Python", "Django"]),
+                    BatchSkillExtraction(posting_id="post_2", skills=["Python", "Flask"]),
+                    BatchSkillExtraction(posting_id="post_3", skills=["Python", "FastAPI"]),
                     BatchSkillExtraction(posting_id="post_4", skills=["Django"]),
                     BatchSkillExtraction(posting_id="post_5", skills=["React"]),
                 ],
