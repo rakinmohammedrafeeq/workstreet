@@ -4,6 +4,7 @@ Streamlit UI for evidence-backed talent market intelligence.
 """
 
 from datetime import datetime
+from html import escape
 from uuid import uuid4
 
 import plotly.express as px
@@ -37,13 +38,15 @@ st.markdown(
         margin-bottom: 2rem;
     }
     .metric-card {
-        background: #f8f9fa;
+        background: rgba(120, 140, 165, 0.12);
+        color: inherit;
         padding: 1.5rem;
         border-radius: 0.5rem;
         border-left: 4px solid #1f77b4;
     }
     .stMetric {
-        background: white;
+        background: rgba(120, 140, 165, 0.12);
+        color: inherit;
         padding: 1rem;
         border-radius: 0.5rem;
     }
@@ -277,7 +280,7 @@ def render_market_dashboard(brief: MarketBrief, state: dict):
     # Summary card
     st.markdown("### 📋 Executive Summary")
     st.markdown(
-        f'<div class="metric-card">{brief.summary}</div>',
+        f'<div class="metric-card">{escape(brief.summary)}</div>',
         unsafe_allow_html=True,
     )
 
@@ -474,7 +477,7 @@ def render_market_dashboard(brief: MarketBrief, state: dict):
     with st.expander("🔎 Evidence Explorer - View Job Postings"):
         postings = state.get("unique_postings", [])
         if postings:
-            st.write(f"Showing {len(postings)} relevant job postings:")
+            st.write(f"Showing {min(50, len(postings))} of {len(postings)} job postings:")
 
             for i, posting in enumerate(postings[:50], 1):  # Limit to first 50
                 st.markdown(f"**{i}. {posting.get('title', 'N/A')}**")
@@ -490,7 +493,9 @@ def render_market_dashboard(brief: MarketBrief, state: dict):
                     salary_max = posting.get("salary_max")
                     salary_currency = posting.get("salary_currency", currency)
 
-                    if salary_min and salary_max:
+                    if posting.get("is_predicted_salary"):
+                        st.caption("Estimated pay excluded")
+                    elif salary_min and salary_max:
                         salary_str = f"{format_salary(salary_min, salary_currency)} - {format_salary(salary_max, salary_currency)}"
                         st.caption(f"💰 {salary_str}")
                     elif salary_min:
@@ -561,6 +566,11 @@ def render_export_buttons(brief: MarketBrief):
             mime="text/markdown",
             use_container_width=True,
         )
+
+    with st.expander("Preview JSON report"):
+        st.code(json_data, language="json")
+    with st.expander("Preview Markdown report"):
+        st.code(markdown_data, language="markdown")
 
 
 def generate_markdown_report(brief: MarketBrief) -> str:
