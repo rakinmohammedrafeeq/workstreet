@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/rakinmohammedrafeeq/workstreet/workflows/Tests/badge.svg)](https://github.com/rakinmohammedrafeeq/workstreet/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13%20|%203.14%20|%203.15-blue.svg)](https://www.python.org/downloads/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
 Evidence-backed talent market intelligence powered by human-in-the-loop agentic workflows.
@@ -209,7 +209,7 @@ graph LR
 
 ### Prerequisites
 
-- Python 3.10 or higher
+- Python 3.10 or higher (Tested on 3.10, 3.11, 3.12, 3.13, 3.14, 3.15)
 - Git
 - API Keys:
   - [Google AI Studio](https://makersuite.google.com/app/apikey) (Gemini)

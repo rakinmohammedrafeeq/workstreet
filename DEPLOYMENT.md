@@ -251,6 +251,8 @@ web: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
 python-3.10.14
 ```
 
+**Note**: For local development, Python 3.10-3.15 all work. For Heroku/production, specify the exact version you've tested.
+
 ### Deploy
 
 ```bash

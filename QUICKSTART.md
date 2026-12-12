@@ -6,7 +6,7 @@ Get workstreet running in 5 minutes.
 
 ## Prerequisites Check
 
-- [ ] Python 3.10+ installed
+- [ ] Python 3.10+ installed (3.10, 3.11, 3.12, 3.13, 3.14, or 3.15)
 - [ ] Git installed
 - [ ] Google Gemini API key ready
 - [ ] Adzuna API credentials ready
@@ -204,7 +204,7 @@ Run these commands to verify everything works:
 
 ```bash
 # 1. Check Python version
-python --version  # Should be 3.10+
+python --version  # Should be 3.10+ (tested up to 3.15)
 
 # 2. Test imports
 python -c "from src.graph import build_graph; print('✓ Graph imports OK')"
