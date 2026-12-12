@@ -67,9 +67,30 @@ tmp/
 # Confidential files - DO NOT COMMIT
 Joveo_Talent_Agent_Assessment.pdf
 *assessment*.pdf
+*Assessment*.pdf
+*ASSESSMENT*.pdf
+*joveo*.pdf
+*Joveo*.pdf
+*JOVEO*.pdf
 *confidential*
+*Confidential*
+*CONFIDENTIAL*
 *private*
+*Private*
+*PRIVATE*
 *credentials*.json
+*secret*
+*Secret*
+*SECRET*
+recruitment_*.pdf
+interview_*.pdf
+personal_*.pdf
+
+# Interview preparation (local only)
+docs/interview_guide.md
+docs/demo_script.md
+interview_prep/
+prep_notes/
 
 # Personal interview prep (keep local)
 docs/interview_guide.md
