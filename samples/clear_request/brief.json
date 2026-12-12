@@ -1,0 +1,47 @@
+{
+  "summary": "This is a placeholder MarketBrief. Generate real samples by running 'python scripts/generate_samples.py' with valid API credentials (GOOGLE_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY).",
+  "demand_insight": {
+    "finding": "Placeholder demand insight",
+    "confidence": "Low",
+    "supporting_count": 0,
+    "evidence_ids": [],
+    "limitations": "No real data generated"
+  },
+  "compensation_insight": {
+    "finding": "Placeholder compensation insight",
+    "confidence": "Low",
+    "supporting_count": 0,
+    "evidence_ids": [],
+    "limitations": "No real data generated"
+  },
+  "skills_insight": {
+    "finding": "Placeholder skills insight",
+    "confidence": "Low",
+    "supporting_count": 0,
+    "evidence_ids": [],
+    "limitations": "No real data generated"
+  },
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": null,
+    "top_skills": []
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Placeholder outlook",
+  "metadata": {
+    "original_request": "Data Analyst, Bangalore",
+    "clarification_qa": {},
+    "search_rounds": 0,
+    "raw_posting_count": 0,
+    "duplicate_count": 0,
+    "relevant_posting_count": 0,
+    "analyzed_posting_count": 0,
+    "salary_coverage_percent": null,
+    "assumptions": [],
+    "warnings": ["This is placeholder data. Generate real samples with API credentials."],
+    "api_errors": [],
+    "collection_timestamp": "2024-12-12T10:30:00Z"
+  },
+  "top_employers": [],
+  "top_skills": []
+}

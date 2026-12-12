@@ -1,0 +1,17 @@
+{
+  "thread_id": "sample-ambiguous-texas-eng",
+  "clarification_needed": true,
+  "clarification_qa": {
+    "discipline": "Software Engineering",
+    "location": "Austin",
+    "seniority": "Mid-level"
+  },
+  "search_attempts": 1,
+  "total_postings_fetched": null,
+  "duplicates_removed": null,
+  "relevant_postings": null,
+  "analyzed_postings": null,
+  "execution_time_seconds": null,
+  "api_errors": [],
+  "note": "This is a placeholder. Run 'python scripts/generate_samples.py' with valid API keys to generate real data."
+}

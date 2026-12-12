@@ -1,0 +1,9 @@
+{
+  "request": "Engineer, Texas",
+  "currency": "USD",
+  "submitted_at": "2024-12-12T10:35:00Z",
+  "user_preferences": {
+    "seniority": null,
+    "employment_type": "full_time"
+  }
+}
