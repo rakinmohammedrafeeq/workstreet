@@ -11,10 +11,10 @@
 
 Evidence-backed talent market intelligence powered by human-in-the-loop agentic workflows.
 
-[Features](#-features) •
 [Quick Start](#-quick-start) •
 [Architecture](#-architecture) •
 [Documentation](#-documentation) •
+[Deployment](#-deployment) •
 [Examples](#-examples)
 
 </div>
@@ -204,6 +204,8 @@ graph LR
 ---
 
 ## 🚀 Quick Start
+
+> **📖 Detailed Guide**: See [QUICKSTART.md](QUICKSTART.md) for step-by-step instructions with troubleshooting.
 
 ### Prerequisites
 
@@ -529,9 +531,9 @@ Every insight includes:
 
 ## 🌐 Deployment
 
-### Streamlit Community Cloud
+> **📖 Full Deployment Guide**: See [DEPLOYMENT.md](DEPLOYMENT.md) for all platforms (Streamlit Cloud, Docker, Heroku, Railway, AWS).
 
-**Status**: Ready to deploy
+### Streamlit Community Cloud (Recommended)
 
 **Steps**:
 1. Go to [share.streamlit.io](https://share.streamlit.io/)
@@ -590,9 +592,11 @@ The repository includes GitHub Actions CI:
 
 ## 🤝 Contributing
 
-This is an individual technical assessment project. For questions or issues:
+This is an individual technical assessment project. 
 
-**GitHub Issues**: https://github.com/rakinmohammedrafeeq/workstreet/issues
+**Submission Checklist**: See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for pre-submission requirements.
+
+**Questions or Issues**: https://github.com/rakinmohammedrafeeq/workstreet/issues
 
 ---
 
