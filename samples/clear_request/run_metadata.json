@@ -1,13 +1,18 @@
 {
-  "thread_id": "sample-clear-bangalore-da",
-  "clarification_needed": false,
+  "original_request": "Data Analyst, Bangalore",
   "clarification_qa": {},
-  "search_attempts": 1,
-  "total_postings_fetched": null,
-  "duplicates_removed": null,
-  "relevant_postings": null,
-  "analyzed_postings": null,
-  "execution_time_seconds": null,
+  "search_rounds": 1,
+  "raw_posting_count": 167,
+  "duplicate_count": 6,
+  "relevant_posting_count": 161,
+  "analyzed_posting_count": 161,
+  "salary_coverage_percent": 5.0,
+  "assumptions": [
+    "Assuming the candidate is looking for full-time roles.",
+    "Assuming the candidate is open to both entry-level and experienced roles since seniority was not specified.",
+    "Assuming the search should focus on the tech and corporate hub of Bangalore."
+  ],
+  "warnings": [],
   "api_errors": [],
-  "note": "This is a placeholder. Run 'python scripts/generate_samples.py' with valid API keys to generate real data."
+  "collection_timestamp": "2026-12-12T11:08:00.003007"
 }
