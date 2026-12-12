@@ -11,6 +11,8 @@
 
 Evidence-backed talent market intelligence powered by human-in-the-loop agentic workflows.
 
+**Watch on YouTube** · [Project walkthrough (2:38)](https://youtu.be/F-Z88_-kqkY) · [Agent demo (0:39)](https://youtu.be/C_mzu69Pq5c)
+
 [Quick Start](#-quick-start) •
 [Architecture](#-architecture) •
 [Documentation](#-documentation) •
