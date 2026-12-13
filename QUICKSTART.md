@@ -200,7 +200,7 @@ python -c "from src.config import config; print('✓ Config loaded')"
 
 2. **Read documentation**:
    - [Architecture](docs/architecture.md) - How it works
-   - [Technical Write-up](docs/technical_writeup.md) - Assessment summary
+   - [Technical Write-up](docs/technical_writeup.md) - Workflow and design decisions
 
 3. **Deploy** (optional):
    - See [README.md - Deployment](README.md#deployment)
