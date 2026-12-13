@@ -41,14 +41,14 @@ This document records the foundational repository selection process for workstre
 **Selected Foundation**: Custom implementation informed by **LangGraph patterns** from official documentation and community examples
 
 **Rationale**:
-1. No existing repository fully implements the assessment's specific requirements:
-   - Mandatory clarification interrupt with actual graph pause/resume
+1. The workflow combines four capabilities:
+   - Clarification with graph pause and resume
    - Conditional search broadening with bounded retries
    - Batched job posting analysis
    - Talent market-specific logic (compensation, skills, outlook)
 2. The langchain-ai/data-enrichment repository was reviewed for research agent patterns, but no code was directly copied
 3. All implementation is original, following LangGraph official patterns from documentation
-4. Building from documented patterns ensures correctness and interview explainability
+4. Using documented patterns makes the routing decisions easier to trace
 5. Custom architecture maintains understandable and maintainable codebase structure
 
 ### Implementation Approach
