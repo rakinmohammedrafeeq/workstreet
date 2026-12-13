@@ -4,9 +4,21 @@ Rakin Mohammed Rafeeq · [Live app](https://workstreet.streamlit.app/) · [Sourc
 
 ## Architecture
 
-A recruiter can ask for an engineer in Texas without knowing which details matter. Workstreet narrows that request before comparing jobs. The Streamlit interface passes the request to a LangGraph StateGraph. Typed state keeps the original request, answers, plan, unique postings and analysis together. Two conditional edges decide whether to ask for clarification and whether to expand the search.
+I chose LangGraph because the workflow needs to pause for human input, preserve state across steps and repeat searches when evidence is insufficient. Streamlit passes the request to a StateGraph. Its typed state keeps the request, answers, search plan, unique postings and analysis together.
 
-Gemini proposes job titles and calls a LangChain tool for Adzuna. The tool keeps the search within the chosen market. If fewer than 20 unique postings are found, the graph can widen the time window twice. It retains earlier listings and removes duplicates by ID and by title, employer and location.
+```mermaid
+flowchart LR
+    A{Clear?} -->|Yes| B[Plan]
+    A -->|No| C[Clarify]
+    C -->|Resume| B
+    B --> D[Fetch jobs]
+    D -->|Retry| E[Widen<br/>window]
+    E --> D
+    D -->|Enough jobs<br/>or limit hit| F[Analyse]
+    F --> G[Write brief]
+```
+
+Gemini proposes titles and calls a LangChain tool to search Adzuna in the selected market. With fewer than 20 unique postings, the graph can widen the time window twice. It retains earlier listings and removes duplicates by ID and by title, employer and location.
 
 ## Human review
 
