@@ -1,6 +1,6 @@
-# Workstreet submission checklist
+# Workstreet project checklist
 
-Joveo assessment · 12 December 2026
+Sample runs recorded on 12 December 2026
 
 [Open Workstreet](https://workstreet.streamlit.app/) · [Project overview](README.md) · [Setup instructions](QUICKSTART.md)
 
