@@ -10,52 +10,7 @@ workstreet is built on **LangGraph**, a framework for building stateful, multi-a
 
 ## Graph Structure
 
-### Visual Diagram
-
-```
-                              START
-                                ↓
-                        ┌───────────────┐
-                        │ assess_clarity│
-                        └───────┬───────┘
-                                ↓
-                        [Conditional routing]
-                                ↓
-                ┌───────────────┴───────────────┐
-                ↓                               ↓
-        ┌───────────────┐              ┌──────────────┐
-        │ clarify_request│              │ plan_search │
-        │  [INTERRUPT]   │              └──────┬───────┘
-        └───────┬────────┘                     ↓
-                ↓                               ↓
-                └──────────────┬────────────────┘
-                               ↓
-                       ┌───────────────┐
-                       │ execute_search│
-                       │  [Tool Call]  │
-                       └───────┬───────┘
-                               ↓
-                       ┌───────────────┐
-                       │check_sufficiency│
-                       └───────┬───────┘
-                               ↓
-                       [Conditional routing]
-                               ↓
-                ┌──────────────┴──────────────┐
-                ↓                             ↓
-        ┌───────────────┐            ┌──────────────┐
-        │ broaden_search │            │analyze_market│
-        └───────┬───────┘            │   [Batch]    │
-                ↓                     └──────┬───────┘
-                └─────[Loop]                 ↓
-                                     ┌──────────────┐
-                                     │generate_report│
-                                     └──────┬───────┘
-                                            ↓
-                                          END
-```
-
-### Mermaid Diagram
+The [graph](../src/graph.py) has seven nodes. Conditional edges leave `assess_clarity` and `execute_search`.
 
 ```mermaid
 graph TD
@@ -64,9 +19,9 @@ graph TD
     assess_clarity -->|is_ambiguous=False| plan_search[plan_search]
     clarify_request --> plan_search
     plan_search --> execute_search[execute_search<br/>Tool Call]
-    execute_search --> check_sufficiency[check_sufficiency]
-    check_sufficiency -->|sufficient=True| analyze_market[analyze_market<br/>Batch Processing]
-    check_sufficiency -->|sufficient=False<br/>retries remaining| broaden_search[broaden_search]
+    execute_search -->|Enough postings or retries exhausted| analyze_market[analyze_market]
+    execute_search -->|Too few postings and retries left| broaden_search[broaden_search]
+
     broaden_search --> execute_search
     analyze_market --> generate_report[generate_report]
     generate_report --> END([END])
@@ -115,10 +70,10 @@ The graph maintains a **typed state** (TypedDict) that is passed through all nod
 | `search_attempt` | `int` | Current search broadening attempt (0-based) |
 | `max_retries` | `int` | Maximum allowed retries |
 | `raw_postings` | `list[dict]` | All fetched postings before deduplication |
-| `unique_postings` | `list[dict]` | Deduplicated relevant postings |
+| `unique_postings` | `list[dict]` | Deduplicated search results |
 | `posting_ids` | `set[str]` | IDs for deduplication tracking |
 | `duplicate_count` | `int` | Number of duplicates removed |
-| `irrelevant_count` | `int` | Number filtered as irrelevant |
+| `irrelevant_count` | `int` | Reserved for relevance filtering |
 
 ### Analysis Results
 
@@ -248,58 +203,16 @@ The graph maintains a **typed state** (TypedDict) that is passed through all nod
 1. Constructs tool call for `search_jobs` (LangChain tool)
 2. LLM generates tool invocation parameters
 3. Executes API calls for canonical title + variants
-4. Normalizes salary fields:
-   - Converts monthly to annual (× 12)
-   - Converts hourly to annual (× 2080)
-   - Uses midpoint for ranges
-5. Deduplicates by posting ID
-6. Filters for relevance (title matching, location matching)
+4. Limits each call to 50 results and combines results across rounds.
+5. [Removes duplicates](../src/services/deduplication.py) by ID and by title, employer and location. Relevance depends on the search parameters.
 
-**Outputs**:
-- `raw_postings`: list[dict]
-- `unique_postings`: list[dict]
-- `duplicate_count`: int
-- `irrelevant_count`: int
-- `api_errors`: list[str]
+**Routing after search**
 
-**Edge**: Always routes to `check_sufficiency`
-
-**Tool Integration**: Model-driven tool calling (LLM controls API invocation)
+[route_after_sufficiency](../src/graph.py) proceeds to analysis with 20 or more distinct postings or after two expansions. Otherwise it selects `broaden_search`. This check runs as a conditional edge.
 
 ---
 
-### 5. check_sufficiency
-
-**Purpose**: Evaluate if we have enough evidence to proceed.
-
-**Inputs**:
-- `unique_postings`
-- `search_attempt`
-- `max_retries` (config: MAX_SEARCH_RETRIES = 2)
-
-**Processing**:
-1. Counts unique postings
-2. Compares to threshold (config: MIN_POSTINGS_THRESHOLD = 20)
-3. Checks retry counter
-
-**Decision Logic**:
-```python
-if len(unique_postings) >= MIN_POSTINGS_THRESHOLD:
-    return "analyze_market"
-elif search_attempt >= MAX_SEARCH_RETRIES:
-    return "analyze_market"  # Give up and analyze what we have
-else:
-    return "broaden_search"
-```
-
-**Outputs**:
-- None (pure routing decision)
-
-**Edge**: Conditional routing to `analyze_market` or `broaden_search`
-
----
-
-### 6. broaden_search
+### 5. broaden_search
 
 **Purpose**: Expand search parameters and retry.
 
@@ -312,8 +225,6 @@ else:
 1. Increments `search_attempt`
 2. Broadens parameters:
    - Extends date range (30 → 60 → 90 days)
-   - Relaxes location constraints (city → region → country)
-   - Adds more title variants
 3. Records broadening strategy in `warnings`
 
 **Outputs**:
@@ -327,16 +238,16 @@ else:
 
 ---
 
-### 7. analyze_market
+### 6. analyze_market
 
-**Purpose**: Extract skills and calculate statistics in parallel batches.
+**Purpose**: Extract skills and calculate statistics in sequential batches.
 
 **Inputs**:
 - `unique_postings`
 
 **Processing**:
 1. Splits postings into batches (config: BATCH_SIZE = 50)
-2. Parallel LLM analysis per batch:
+2. Sequential LLM analysis per batch:
    - Extracts skills from job descriptions
    - Normalizes skill aliases (e.g., "JS" → "JavaScript", "K8s" → "Kubernetes")
    - Returns structured `BatchAnalysisResult`
@@ -363,7 +274,7 @@ else:
 
 ---
 
-### 8. generate_report
+### 7. generate_report
 
 **Purpose**: Create a validated market intelligence brief.
 
@@ -382,10 +293,8 @@ else:
    - Skills insight (top skills with frequencies)
    - Hiring outlook (Favourable/Competitive/Hard to Fill)
    - Recommendations (title, salary band, top skills)
-3. Calculates confidence level:
-   - **High**: 50+ postings, strong data quality
-   - **Medium**: 20-49 postings, moderate gaps
-   - **Low**: <20 postings, significant limitations
+3. Applies the [confidence rules](../README.md#confidence-scoring) to posting count and salary coverage.
+
 4. Validates against Pydantic schema
 5. Exports to JSON and Markdown
 
@@ -496,86 +405,13 @@ The checkpointer preserves the entire state at the interrupt point and restores 
 
 ## Tool Calling Implementation
 
-### LangChain Tool Definition
-
-```python
-from langchain_core.tools import tool
-
-@tool
-def search_jobs(
-    query: str,
-    location: str,
-    country: str,
-    results_per_page: int = 100
-) -> dict:
-    """Search for job postings using Adzuna API.
-    
-    Args:
-        query: Job title or keywords
-        location: Geographic location
-        country: Two-letter country code
-        results_per_page: Number of results (max 100)
-    
-    Returns:
-        dict with 'results' (list of job postings) and 'count' (total matches)
-    """
-    # API implementation
-    ...
-```
-
-### Model-Driven Invocation
-
-The LLM decides when and how to call tools:
-
-```python
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
-llm_with_tools = llm.bind_tools([search_jobs])
-
-# In execute_search node
-response = llm_with_tools.invoke(
-    f"Search for {title} jobs in {location}, {country}"
-)
-
-# LangChain executes tool calls automatically
-```
-
-The model generates structured tool invocations, and LangChain handles execution.
-
----
+[execute_search](../src/nodes/fetching.py) binds [search_jobs](../src/tools/jobs_api.py) to Gemini. It requests tool calls for the role and title variants and limits the results per call. The search uses the selected location, country and current date window.
 
 ## Batch Processing Strategy
 
-### Why Batching?
+[Market analysis](../src/nodes/analysis.py) processes up to 50 postings at a time, in sequence. The [skills service](../src/services/skills_analysis.py) normalizes aliases and counts a skill once per posting. The [salary service](../src/services/salary_analysis.py) calculates statistics separately.
 
-Large job datasets (100+ postings) exceed LLM context windows. Batching prevents:
-- Token limit errors
-- Slow processing
-- Incomplete analysis
-
-### Implementation
-
-```python
-BATCH_SIZE = 50  # Postings per batch
-
-for i in range(0, len(postings), BATCH_SIZE):
-    batch = postings[i:i + BATCH_SIZE]
-    
-    # Parallel LLM call
-    result = llm.invoke(
-        {"postings": batch, "task": "extract_skills"}
-    )
-    
-    batch_results.append(result)
-
-# Aggregate across batches
-aggregated_skills = merge_batch_results(batch_results)
-```
-
-### Parallelization
-
-Future enhancement: Use `concurrent.futures` or `asyncio` to process batches in parallel, reducing total execution time.
+See the [Bangalore report](../samples/clear_request/brief.md) for an example with 161 distinct postings and eight disclosures.
 
 ---
 
@@ -605,7 +441,7 @@ Future enhancement: Use `concurrent.futures` or `asyncio` to process batches in 
 - Sufficient for single-user demos
 - Easy to swap to `PostgresSaver` later
 
-**Tradeoff**: State lost on restart (acceptable for assessment demo)
+**Tradeoff**: A server restart clears paused runs
 
 ---
 
@@ -643,7 +479,7 @@ Future enhancement: Use `concurrent.futures` or `asyncio` to process batches in 
 **Rationale**:
 - Prevents poor-quality searches
 - Surfaces requirements early
-- Aligns with assessment requirement for human-in-the-loop
+- Lets the user resolve ambiguity before the first search
 - Demonstrates LangGraph's core capability
 
 **Tradeoff**: Requires user interaction (not fully autonomous)
@@ -680,109 +516,19 @@ Future enhancement: Use `concurrent.futures` or `asyncio` to process batches in 
 
 ## Error Handling and Resilience
 
-### API Failures
+Search broadening addresses limited evidence. It increases the date window and stops after two expansions. A run can reach analysis with fewer than 20 postings. Check the API errors, warnings and salary coverage before relying on the results.
 
-- Retry logic with exponential backoff (handled by `httpx`)
-- Graceful degradation (analyze partial data)
-- Errors logged in `state["api_errors"]`
-
-### LLM Failures
-
-- Pydantic validation catches malformed outputs
-- Fallback to default values (e.g., "Unknown" for missing fields)
-- Batch failures tracked in `failed_batch_count`
-
-### Insufficient Data
-
-- Minimum threshold (20 postings) enforced
-- Low confidence level disclosed
-- Limitations section in report
-
-### Checkpoint Failures
-
-- State serialization errors caught and logged
-- Resume fails gracefully with error message
-
----
-
-## Performance Characteristics
-
-### Typical Execution Times
-
-- **Clear request (no clarification)**: 30-45 seconds
-- **Ambiguous request (with clarification)**: 40-60 seconds (+ user response time)
-
-### Breakdown
-
-1. Clarity assessment: 2-3s
-2. Search planning: 2-3s
-3. API calls (100 postings): 5-10s
-4. Deduplication/normalization: 1-2s
-5. Batch analysis (2 batches): 15-20s
-6. Report generation: 5-7s
-
-### Bottlenecks
-
-- LLM batch analysis (largest component)
-- API rate limits (Adzuna: 5 requests/second)
-
-### Optimization Opportunities
-
-- Parallel batch processing (async LLM calls)
-- Caching common searches (Redis)
-- Incremental analysis (stream results)
-
----
+A model failure can interrupt the run. The [analysis node](../src/nodes/analysis.py) tracks failed batches. In-memory checkpoints are lost if the server restarts.
 
 ## Security Considerations
 
-### API Key Management
-
-- Stored in `.env` (never committed)
-- Loaded via `python-dotenv`
-- Validated at startup
-
-### Input Validation
-
-- User requests sanitized before API calls
-- SQL injection prevention (not applicable - no database)
-- XSS prevention in Streamlit (handled by framework)
-
-### Data Privacy
-
-- Job postings are public data (Adzuna)
-- No PII storage
-- Thread IDs are ephemeral (not linked to users)
-
-### Rate Limiting
-
-- Respects Adzuna API limits (5 req/s)
-- Exponential backoff on 429 errors
-
----
+Keep credentials in a local `.env` or [deployment secrets](../DEPLOYMENT.md). Gemini receives prompts and job text. Adzuna receives search parameters. Keep sensitive candidate data out of requests and review exports before sharing.
 
 ## Testing Strategy
 
-### Unit Tests
-
-- Individual node functions
-- State transformations
-- Pydantic schema validation
-- Utility functions (normalization, deduplication)
-
-### Integration Tests
-
-- Full graph execution (mocked API)
-- Interrupt/resume flow
-- Error handling paths
-
-### End-to-End Tests
-
-- Real API calls (requires credentials)
-- Sample generation script
-- UI interaction (Streamlit testing)
-
-**Coverage Target**: 80%+ for core logic
+- [Unit tests](../tests/unit/) cover routing and services.
+- [Workflow tests](../tests/integration/) exercise graph behaviour with mocks.
+- [Saved sample runs](../samples/README.md) document both paths in the hosted app. Use the [project checklist](../SUBMISSION_CHECKLIST.md) to reproduce them.
 
 ---
 
