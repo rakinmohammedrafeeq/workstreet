@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide
 
-Deploy workstreet to production in minutes.
+[Open the deployed Workstreet app](https://workstreet.streamlit.app/) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [README](README.md)
 
 ---
 
@@ -67,7 +67,7 @@ In **Secrets** section, add:
 GOOGLE_API_KEY = "AIzaSy..."
 ADZUNA_APP_ID = "12345"
 ADZUNA_APP_KEY = "abcdef..."
-GEMINI_MODEL = "gemini-1.5-flash"
+GEMINI_MODEL = "gemini-3.1-flash-lite"
 ```
 
 **⚠️ Important**: 
@@ -79,7 +79,7 @@ GEMINI_MODEL = "gemini-1.5-flash"
 
 1. Click **"Deploy!"**
 2. Wait 2-5 minutes for build
-3. App opens at: `https://[your-app-name].streamlit.app`
+3. Open the URL assigned by Streamlit. The project deployment is [workstreet.streamlit.app](https://workstreet.streamlit.app/).
 
 #### 6. Test Deployment
 
@@ -159,7 +159,7 @@ services:
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
       - ADZUNA_APP_ID=${ADZUNA_APP_ID}
       - ADZUNA_APP_KEY=${ADZUNA_APP_KEY}
-      - GEMINI_MODEL=gemini-1.5-flash
+      - GEMINI_MODEL=gemini-3.1-flash-lite
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
@@ -231,7 +231,7 @@ docker-compose logs -f
    streamlit run app.py --server.port $PORT --server.address 0.0.0.0
    ```
 
-3. Railway provides URL: `https://workstreet-production.up.railway.app`
+3. Use the domain assigned to your service in Railway.
 
 **Cost**: Free $5 credit/month, then ~$5/mo for hobby usage
 
@@ -251,7 +251,7 @@ web: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
 python-3.10.14
 ```
 
-**Note**: For local development, Python 3.10-3.15 all work. For Heroku/production, specify the exact version you've tested.
+**Note**: See the [Python setup notes](PYTHON_COMPATIBILITY.md) before selecting a runtime.
 
 ### Deploy
 
