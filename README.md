@@ -4,58 +4,60 @@
 
 <div align="center">
 
-[![Tests](https://github.com/rakinmohammedrafeeq/workstreet/workflows/Tests/badge.svg)](https://github.com/rakinmohammedrafeeq/workstreet/actions)
+[![CI](https://github.com/rakinmohammedrafeeq/workstreet/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rakinmohammedrafeeq/workstreet/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13%20|%203.14%20|%203.15-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](PYTHON_COMPATIBILITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
 Evidence-backed talent market intelligence powered by human-in-the-loop agentic workflows.
 
+**[Open the live app](https://workstreet.streamlit.app/)** · [Sample reports](samples/README.md) · [Technical write-up](docs/technical_writeup.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
+
 **Watch on YouTube** · [Project walkthrough (2:38)](https://youtu.be/F-Z88_-kqkY) · [Agent demo (0:39)](https://youtu.be/C_mzu69Pq5c)
 
-[Quick Start](#-quick-start) •
-[Architecture](#-architecture) •
-[Documentation](#-documentation) •
-[Deployment](#-deployment) •
-[Examples](#-examples)
+[Quick Start](#quick-start) •
+[Architecture](#architecture) •
+[Documentation](#documentation) •
+[Deployment](#deployment) •
+[Examples](#example-requests)
 
 </div>
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Architecture](#-architecture)
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
   - [Graph Workflow](#graph-workflow)
   - [State Management](#state-management)
   - [Conditional Routing](#conditional-routing)
-- [Quick Start](#-quick-start)
+- [Quick Start](#quick-start)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
   - [Configuration](#configuration)
   - [Running](#running)
-- [Usage](#-usage)
+- [Usage](#usage)
   - [Example Requests](#example-requests)
   - [Sample Runs](#sample-runs)
-- [Project Structure](#-project-structure)
-- [Testing](#-testing)
-- [Technology Stack](#-technology-stack)
-- [Documentation](#-documentation)
-- [Methodology](#-methodology)
+- [Project Structure](#project-structure)
+- [Testing](#testing)
+- [Technology Stack](#technology-stack)
+- [Documentation](#documentation)
+- [Methodology](#methodology)
   - [Compensation Analysis](#compensation-analysis)
   - [Skills Analysis](#skills-analysis)
   - [Confidence Scoring](#confidence-scoring)
-- [Deployment](#-deployment)
-- [Development](#-development)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Acknowledgments](#-acknowledgments)
+- [Deployment](#deployment)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgments](#acknowledgments)
 
 ---
 
-## 🎯 Overview
+## Overview
 
 **workstreet** is an AI-powered talent market intelligence agent that transforms ambiguous hiring requests into actionable, evidence-backed market insights. Built with LangGraph, it analyzes real job postings to deliver:
 
@@ -79,15 +81,15 @@ graph LR
 
 ---
 
-## ✨ Features
+## Features
 
 ### Core Capabilities
 
-- **🤖 Agentic Workflow**: LangGraph StateGraph with 8 explicit nodes and conditional routing
+- **🤖 Agentic Workflow**: LangGraph StateGraph with 7 explicit nodes and conditional routing
 - **🔄 Human-in-the-Loop**: Real graph interrupts using `interrupt()` and `Command(resume=...)`
 - **🛠️ Model-Driven Tool Calling**: LLM-controlled Adzuna API integration
 - **🔍 Intelligent Search**: Automatic broadening with bounded retries (max 3 attempts)
-- **📊 Batch Analysis**: Parallel processing for 100+ job postings
+- **📊 Batch Analysis**: Sequential processing in batches of up to 50 postings
 - **💰 Compensation Intelligence**: Deterministic salary statistics with percentiles
 - **🎯 Skills Extraction**: LLM-powered with alias normalization (JS→JavaScript, K8s→Kubernetes)
 - **📈 Confidence Scoring**: Evidence-based High/Medium/Low labels
@@ -98,7 +100,7 @@ graph LR
 
 ```mermaid
 graph TD
-    A[Typed State] --> B[8 Graph Nodes]
+    A[Typed State] --> B[7 Graph Nodes]
     B --> C{Conditional Edges}
     C -->|Clarity| D[Clarify vs Plan]
     C -->|Sufficiency| E[Analyze vs Broaden]
@@ -109,7 +111,7 @@ graph TD
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### Graph Workflow
 
@@ -195,29 +197,31 @@ graph LR
     B -->|is_ambiguous=True| C[Clarify]
     B -->|is_ambiguous=False| D[Plan Search]
     
-    E[Check Sufficiency] --> F{Route 2}
+    E[Execute Search] --> F{Route 2}
     F -->|sufficient=True| G[Analyze]
     F -->|insufficient + retries| H[Broaden]
     F -->|insufficient + max| G
 ```
 
-**Full Architecture**: See [docs/architecture.md](docs/architecture.md)
+[Graph implementation](src/graph.py) · [State schema](src/state.py) · [docs/architecture.md](docs/architecture.md)
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 > **📖 Detailed Guide**: See [QUICKSTART.md](QUICKSTART.md) for step-by-step instructions with troubleshooting.
 
 ### Prerequisites
 
-- Python 3.10 or higher (Tested on 3.10, 3.11, 3.12, 3.13, 3.14, 3.15)
+- [Python 3.12](PYTHON_COMPATIBILITY.md) recommended for local setup
 - Git
 - API Keys:
-  - [Google AI Studio](https://makersuite.google.com/app/apikey) (Gemini)
+  - [Google AI Studio](https://aistudio.google.com/apikey) (Gemini)
   - [Adzuna API](https://developer.adzuna.com/) (Job data)
 
 ### Installation
+
+For Windows, use the [PowerShell instructions](QUICKSTART.md#windows-powershell). On macOS or Linux, run the following commands.
 
 ```bash
 # Clone the repository
@@ -228,9 +232,6 @@ cd workstreet
 python -m venv .venv
 
 # Activate virtual environment
-# Windows:
-.venv\Scripts\activate
-# Linux/Mac:
 source .venv/bin/activate
 
 # Install dependencies
@@ -241,7 +242,7 @@ pip install -r requirements.txt
 
 1. **Copy environment template**:
 ```bash
-cp .env.example .env
+test -e .env || cp .env.example .env
 ```
 
 2. **Edit `.env` with your API keys**:
@@ -255,7 +256,7 @@ ADZUNA_APP_KEY=your_actual_adzuna_app_key
 <summary><b>How to get API keys</b></summary>
 
 **Google Gemini API Key:**
-1. Go to https://makersuite.google.com/app/apikey
+1. Go to https://aistudio.google.com/apikey
 2. Click "Create API Key"
 3. Copy the key to `.env`
 
@@ -276,7 +277,7 @@ The application opens at `http://localhost:8501`
 
 ---
 
-## 💡 Usage
+## Usage
 
 ### Example Requests
 
@@ -310,31 +311,29 @@ Each sample includes:
 - `brief.md` - Human-readable report
 - `run_metadata.json` - Execution details
 
-**Generate fresh samples with real data**:
+To regenerate the reports with live data, run this from the repository root. It can overwrite the saved samples.
 ```bash
 python scripts/generate_samples.py
 ```
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 workstreet/
-├── app.py                      # 🎨 Streamlit UI (866 lines)
+├── app.py                      # 🎨 Streamlit UI
 ├── src/
 │   ├── config.py               # ⚙️ Configuration
 │   ├── state.py                # 📦 Typed GraphState
-│   ├── schemas.py              # ✅ Pydantic models (20+ schemas)
+│   ├── schemas.py              # ✅ Pydantic models
 │   ├── graph.py                # 🔄 LangGraph StateGraph
-│   ├── nodes/                  # 🔗 8 workflow nodes
-│   │   ├── intake.py           #   • Request parsing
-│   │   ├── clarity.py          #   • Ambiguity detection
+│   ├── nodes/                  # 🔗 7 workflow nodes
+│   │   ├── intake.py           #   • Request parsing and clarity
 │   │   ├── clarification.py    #   • HITL interrupt
 │   │   ├── planning.py         #   • Search plan generation
 │   │   ├── fetching.py         #   • API tool calling
-│   │   ├── sufficiency.py      #   • Evidence check
-│   │   ├── broadening.py       #   • Search expansion
+│   │   ├── sufficiency.py      #   • Search broadening
 │   │   ├── analysis.py         #   • Batch LLM analysis
 │   │   └── reporting.py        #   • Report generation
 │   ├── tools/
@@ -362,7 +361,7 @@ workstreet/
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Run Tests
 
@@ -382,26 +381,11 @@ pytest tests/integration/ -v
 
 ### Test Coverage
 
-```mermaid
-pie title Test Coverage by Module
-    "Services (98-100%)" : 60
-    "Graph Nodes (75%)" : 20
-    "Tools (80%)" : 10
-    "Integration (85%)" : 10
-```
-
-**Overall**: 93 tests passing, 75%+ coverage
-
-**Critical modules**: 98-100% coverage
-- `salary_analysis.py`
-- `skills_analysis.py`
-- `deduplication.py`
-- `confidence.py`
-- `outlook.py`
+On Python 3.12.16, 93 tests passed and `pytest --cov=src` measured 50% statement coverage. The suite does not verify live API availability. See the [recorded runs](samples/README.md) for examples with real data.
 
 ---
 
-## 🔧 Technology Stack
+## Technology Stack
 
 ```mermaid
 graph LR
@@ -435,20 +419,20 @@ graph LR
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 Comprehensive guides available in [`docs/`](docs/):
 
 | Document | Description |
 |----------|-------------|
 | [Architecture](docs/architecture.md) | Graph structure, state schema, design decisions |
-| [Technical Write-up](docs/technical_writeup.md) | One-page assessment summary (750 words) |
+| [Technical Write-up](docs/technical_writeup.md) | One-page assessment summary |
 | [Foundation](docs/foundation.md) | Repository evaluation and attribution |
-| [Interview Guide](docs/interview_guide.md) | Personal preparation notes (local only) |
+| [Submission checklist](SUBMISSION_CHECKLIST.md) | Live app, both videos and sample outputs |
 
 ---
 
-## 📊 Methodology
+## Methodology
 
 ### Compensation Analysis
 
@@ -508,32 +492,27 @@ flowchart LR
 - `JS` → `JavaScript`
 - `K8s` → `Kubernetes`
 - `Postgres` → `PostgreSQL`
-- `AWS` → `Amazon Web Services`
+- `Amazon Web Services` → `AWS`
 
 **Counting**: Each skill counted once per posting (no double-counting across batches)
 
 ### Confidence Scoring
 
-Evidence-based thresholds (not LLM judgment):
+[Confidence scoring](src/services/confidence.py) uses the number of distinct postings and the share with disclosed pay. The first matching rule determines the overall label.
 
 | Level | Criteria |
 |-------|----------|
-| **High** | ≥50 unique postings + good data quality |
-| **Medium** | 20-49 postings OR moderate gaps |
-| **Low** | <20 postings OR significant limitations |
+| High | At least 50 postings and at least 30% with disclosed pay |
+| Medium | At least 20 postings, or at least 10 with disclosure coverage of 50% or more |
+| Low | All other cases |
 
-Every insight includes:
-- Finding
-- Confidence label
-- Supporting posting count
-- Evidence IDs
-- Limitations (if any)
+A large sample can still have sparse salary data. Check the disclosure count before using a pay estimate.
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
-> **📖 Full Deployment Guide**: See [DEPLOYMENT.md](DEPLOYMENT.md) for all platforms (Streamlit Cloud, Docker, Heroku, Railway, AWS).
+> **📖 Full Deployment Guide**: See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting options.
 
 ### Streamlit Community Cloud (Recommended)
 
@@ -550,7 +529,7 @@ Every insight includes:
    ```
 6. Deploy
 
-**Live URL**: _(To be added after deployment)_
+**Live URL**: [https://workstreet.streamlit.app/](https://workstreet.streamlit.app/)
 
 ### Local Development
 
@@ -560,7 +539,7 @@ streamlit run app.py --server.port 8501
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Code Quality
 
@@ -592,17 +571,17 @@ The repository includes GitHub Actions CI:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 This is an individual technical assessment project. 
 
-**Submission Checklist**: See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for pre-submission requirements.
+**Submission Checklist**: See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for project links and recorded runs.
 
 **Questions or Issues**: https://github.com/rakinmohammedrafeeq/workstreet/issues
 
 ---
 
-## 📜 License
+## License
 
 MIT License - see [LICENSE](LICENSE) for details.
 
@@ -612,7 +591,7 @@ Third-party dependencies: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 Built using:
 - **LangChain/LangGraph** - Agentic workflow framework
