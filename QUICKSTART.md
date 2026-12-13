@@ -1,12 +1,12 @@
 # ⚡ Quick Start Guide
 
-Get workstreet running in 5 minutes.
+[Try the live app](https://workstreet.streamlit.app/) or follow the steps below to run it locally.
 
 ---
 
 ## Prerequisites Check
 
-- [ ] Python 3.10+ installed (3.10, 3.11, 3.12, 3.13, 3.14, or 3.15)
+- [ ] [Python 3.12](PYTHON_COMPATIBILITY.md) installed
 - [ ] Git installed
 - [ ] Google Gemini API key ready
 - [ ] Adzuna API credentials ready
@@ -15,51 +15,50 @@ Get workstreet running in 5 minutes.
 
 ---
 
-## Installation (3 Steps)
+## Installation
 
-### 1️⃣ Clone & Setup
+Choose one set of commands. If you already have the repository, skip the clone command and open its folder. Keep any existing `.env` file.
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/rakinmohammedrafeeq/workstreet.git
+Set-Location workstreet
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+### macOS and Linux
 
 ```bash
-# Clone repository
 git clone https://github.com/rakinmohammedrafeeq/workstreet.git
 cd workstreet
-
-# Create virtual environment
-python -m venv .venv
-
-# Activate it
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Mac/Linux
-
-# Install dependencies
-pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+test -e .env || cp .env.example .env
 ```
 
-### 2️⃣ Configure API Keys
+### Configure and run
+
+Open `.env` in a text editor. Replace all three placeholders with your [API credentials](#getting-api-keys). Keep this file private. For Streamlit Cloud, follow the [deployment guide](DEPLOYMENT.md) and quote the TOML values.
+
+```dotenv
+GOOGLE_API_KEY=your_google_api_key
+ADZUNA_APP_ID=your_adzuna_app_id
+ADZUNA_APP_KEY=your_adzuna_app_key
+```
+
+Save the file, then start the app in the activated environment.
 
 ```bash
-# Copy template
-cp .env.example .env
-
-# Edit .env with your keys (use notepad, vim, or any editor)
-notepad .env  # Windows
-nano .env     # Mac/Linux
+python -m streamlit run app.py
 ```
 
-**Add your actual keys:**
-```bash
-GOOGLE_API_KEY=AIzaSy... # Your actual Gemini key
-ADZUNA_APP_ID=abc123    # Your Adzuna app ID
-ADZUNA_APP_KEY=def456   # Your Adzuna app key
-```
-
-### 3️⃣ Run the Application
-
-```bash
-streamlit run app.py
-```
-
-**Opens automatically at**: `http://localhost:8501`
+Open the local address shown in the terminal, usually `http://localhost:8501`.
 
 ---
 
@@ -75,7 +74,6 @@ streamlit run app.py
 - ✅ Shows market insights
 - ✅ Downloads available (JSON + Markdown)
 
-**Time**: ~30-60 seconds
 
 ### Test 2: Ambiguous Request (With Clarification)
 
@@ -93,7 +91,6 @@ streamlit run app.py
 - "Which city/region?" → `Austin`
 - "What seniority level?" → `Mid-level`
 
-**Time**: ~45-90 seconds (including interaction)
 
 ---
 
@@ -101,13 +98,12 @@ streamlit run app.py
 
 ### Google Gemini API Key
 
-1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
+1. Go to [Google AI Studio](https://aistudio.google.com/apikey)
 2. Sign in with Google account
 3. Click **"Create API Key"**
 4. Copy the key (starts with `AIzaSy...`)
 5. Paste into `.env` as `GOOGLE_API_KEY`
 
-**Cost**: Free tier available (60 requests/minute)
 
 ### Adzuna API Credentials
 
@@ -117,7 +113,7 @@ streamlit run app.py
    - **Name**: `workstreet` (or anything)
    - **Description**: `Talent market intelligence`
 4. Get your credentials:
-   - **App ID**: Usually numeric
+   - **App ID**: Copy the exact value, including letters
    - **App Key**: Long alphanumeric string
 5. Add to `.env`:
    ```bash
@@ -125,7 +121,6 @@ streamlit run app.py
    ADZUNA_APP_KEY=your_app_key_here
    ```
 
-**Cost**: Free tier available (up to 5,000 calls/month)
 
 ---
 
@@ -133,35 +128,11 @@ streamlit run app.py
 
 ### "Module not found" Error
 
-```bash
-# Make sure virtual environment is activated
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Mac/Linux
-
-# Reinstall dependencies
-pip install -r requirements.txt
-```
+Activate the virtual environment using the [Windows](#windows-powershell) or [macOS and Linux](#macos-and-linux) steps, then run `python -m pip install -r requirements.txt`.
 
 ### "Invalid API Key" Error
 
-**Check**:
-1. `.env` file exists in project root
-2. Keys are on correct lines (no spaces around `=`)
-3. Keys are actual values (not `your_key_here`)
-4. No quotes around keys
-
-**Example of CORRECT .env**:
-```bash
-GOOGLE_API_KEY=AIzaSyABC123XYZ456
-ADZUNA_APP_ID=12345
-ADZUNA_APP_KEY=abcdef123456
-```
-
-**Example of WRONG .env**:
-```bash
-GOOGLE_API_KEY = "AIzaSyABC123XYZ456"  # ❌ Spaces and quotes
-ADZUNA_APP_ID= your_app_id_here        # ❌ Placeholder not replaced
-```
+Check that `.env` is in the project root and all three values match the provider dashboards. Restart Streamlit after changes. For a hosted instance, verify the [deployment secrets](DEPLOYMENT.md).
 
 ### Streamlit Won't Start
 
@@ -204,7 +175,7 @@ Run these commands to verify everything works:
 
 ```bash
 # 1. Check Python version
-python --version  # Should be 3.10+ (tested up to 3.15)
+python --version
 
 # 2. Test imports
 python -c "from src.graph import build_graph; print('✓ Graph imports OK')"
@@ -232,20 +203,20 @@ python -c "from src.config import config; print('✓ Config loaded')"
    - [Technical Write-up](docs/technical_writeup.md) - Assessment summary
 
 3. **Deploy** (optional):
-   - See [README.md - Deployment](README.md#-deployment)
+   - See [README.md - Deployment](README.md#deployment)
 
 ---
 
 ## Common Questions
 
 **Q: How much does it cost to run?**
-A: Free tier is sufficient for testing. Both APIs have generous free tiers.
+A: Check the current quotas and pricing in both provider dashboards.
 
 **Q: Can I use a different LLM?**
 A: Yes, modify `src/config.py` to use OpenAI, Anthropic, or others. Update the model initialization in relevant files.
 
 **Q: Where is my data stored?**
-A: Locally only. The app doesn't persist data between runs. Checkpointer is in-memory.
+A: Checkpoints are in memory. The app sends prompts and job text to Gemini and job search parameters to Adzuna.
 
 **Q: Can I deploy this publicly?**
 A: Yes! See deployment section in main README. Consider rate limiting for public deployments.
