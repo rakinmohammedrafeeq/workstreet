@@ -601,8 +601,14 @@ This project demonstrates original implementation of talent market intelligence 
 
 <div align="center">
 
-**workstreet** - Evidence-backed talent market intelligence.
+**workstreet.**
 
-[⬆ Back to Top](#workstreet)
+Know the market. Hire smarter.
+
+Built with ❤️ by [Rakin Mohammed Rafeeq](https://github.com/rakinmohammedrafeeq)
+
+[Live Demo](https://workstreet.streamlit.app/) • [Documentation](#documentation) • [Report an Issue](https://github.com/rakinmohammedrafeeq/workstreet/issues)
+
+[↑ Back to Top](#workstreet)
 
 </div>
