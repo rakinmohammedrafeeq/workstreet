@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide
 
-[Open the deployed Workstreet app](https://workstreet.streamlit.app/) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [README](README.md)
+[Open the deployed Workstreet app](https://workstreet.streamlit.app/) · [Project checklist](SUBMISSION_CHECKLIST.md) · [README](README.md)
 
 ---
 
