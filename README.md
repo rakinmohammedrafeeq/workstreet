@@ -11,7 +11,7 @@
 
 Evidence-backed talent market intelligence powered by human-in-the-loop agentic workflows.
 
-**[Open the live app](https://workstreet.streamlit.app/)** · [Sample reports](samples/README.md) · [Technical write-up](docs/technical_writeup.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
+**[Open the live app](https://workstreet.streamlit.app/)** · [Sample reports](samples/README.md) · [Technical write-up](docs/technical_writeup.md) · [Project checklist](SUBMISSION_CHECKLIST.md)
 
 **Watch on YouTube** · [Project walkthrough (2:38)](https://youtu.be/F-Z88_-kqkY) · [Agent demo (0:39)](https://youtu.be/C_mzu69Pq5c)
 
@@ -426,9 +426,9 @@ Comprehensive guides available in [`docs/`](docs/):
 | Document | Description |
 |----------|-------------|
 | [Architecture](docs/architecture.md) | Graph structure, state schema, design decisions |
-| [Technical Write-up](docs/technical_writeup.md) | One-page assessment summary |
+| [Technical Write-up](docs/technical_writeup.md) | One-page overview of the workflow and its limitations |
 | [Foundation](docs/foundation.md) | Repository evaluation and attribution |
-| [Submission checklist](SUBMISSION_CHECKLIST.md) | Live app, both videos and sample outputs |
+| [Project checklist](SUBMISSION_CHECKLIST.md) | Live app, both videos and sample outputs |
 
 ---
 
@@ -573,11 +573,7 @@ The repository includes GitHub Actions CI:
 
 ## Contributing
 
-This is an individual technical assessment project. 
-
-**Submission Checklist**: See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for project links and recorded runs.
-
-**Questions or Issues**: https://github.com/rakinmohammedrafeeq/workstreet/issues
+To [report a bug](https://github.com/rakinmohammedrafeeq/workstreet/issues), include the search request, what you expected and what happened. Remove credentials and private information from any screenshots.
 
 ---
 
@@ -606,8 +602,6 @@ This project demonstrates original implementation of talent market intelligence 
 <div align="center">
 
 **workstreet** - Evidence-backed talent market intelligence.
-
-Made with ❤️ for the Joveo AI Enablement Internship Assessment
 
 [⬆ Back to Top](#workstreet)
 
